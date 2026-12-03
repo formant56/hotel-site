@@ -1,12 +1,21 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import Link from "next/link";
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 100);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navigation = [
     { name: "Rooms", href: "/rooms" },
@@ -15,15 +24,20 @@ export function Header() {
     { name: "About", href: "/about" },
     { name: "Location", href: "/location" },
     { name: "Contact", href: "/contact" },
-  ]
+  ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-sm border-b border-gray-100" : "bg-transparent border-b border-transparent"}`}
+    >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="text-2xl font-light tracking-wide text-gray-900">
+            <Link
+              href="/"
+              className={`text-2xl font-nomral tracking-wide transition-colors ${scrolled ? "text-gray-900" : "text-white"}`}
+            >
               Hotel
             </Link>
           </div>
@@ -34,7 +48,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-light text-gray-700 hover:text-gray-900 transition-colors"
+                className={`text-xl font-normal transition-colors ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 {item.name}
               </Link>
@@ -43,8 +57,17 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:flex">
-            <Button size="lg" className="bg-gray-900 hover:bg-gray-800">
-              Book Now
+            <Button
+              size="lg"
+              className={`text-xl rounded-none
+               ${
+                 scrolled
+                   ? "bg-gray-900 hover:bg-gray-800"
+                   : "bg-white text-gray-900 hover:bg-gray-100 transition-all"
+               }
+              `}
+            >
+              BOOK
             </Button>
           </div>
 
@@ -52,7 +75,7 @@ export function Header() {
           <div className="flex md:hidden">
             <button
               type="button"
-              className="text-gray-700"
+              className={scrolled ? "text-gray-700" : "text-white"}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? (
@@ -78,7 +101,10 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
-              <Button size="lg" className="bg-gray-900 hover:bg-gray-800 w-full mt-4">
+              <Button
+                size="lg"
+                className="bg-gray-900 hover:bg-gray-800 w-full mt-4"
+              >
                 Book Now
               </Button>
             </div>
@@ -86,5 +112,5 @@ export function Header() {
         )}
       </nav>
     </header>
-  )
+  );
 }
