@@ -1,186 +1,411 @@
+/**
+ * Landing Page - "Editorial with Cinematic Hero"
+ *
+ * Magazine-style layout with alternating split compositions.
+ * Warm cream/stone palette instead of pure white. Elegant
+ * letter-spacing and uppercase accents create an editorial feel.
+ *
+ * Design: Asymmetric grids, warm earth tones, stacked text hierarchy,
+ * horizontal scroll room showcase on mobile.
+ * Inspired by Villas Kamezí's refined minimalism.
+ */
+"use client";
+
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, CircleDot, Coffee, Waves } from "lucide-react";
-
-import { HeroPhotos } from "@/components/landing/hero-photos";
-import { LandingReveals } from "@/components/landing/landing-reveals";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { bookingUrl, directionsUrl, hotelName, hotelPhone } from "@/lib/hotel";
-
-const rooms = [
-  {
-    name: "Standard Double Room",
-    detail: "A comfortable option for two.",
-    image: "/images/rooms/standard-double.webp",
-  },
-  {
-    name: "Standard Triple Room",
-    detail: "Extra space when travelling together.",
-    image: "/images/rooms/standard-triple.webp",
-  },
-  {
-    name: "Family Room",
-    detail: "For families, with a garden or pool view.",
-    image: "/images/rooms/family.webp",
-  },
-];
-
-const amenities = [
-  {
-    icon: Waves,
-    name: "Outdoor pools",
-    detail: "A freshwater pool, a children's pool, and sun loungers.",
-  },
-  {
-    icon: Coffee,
-    name: "Restaurant and bars",
-    detail: "Meals at the hotel and refreshments by the pool.",
-  },
-  {
-    icon: CircleDot,
-    name: "Play and sports",
-    detail: "An outdoor playground, tennis, volleyball, and table tennis.",
-  },
-];
-
-const bookingButtonClass =
-  "rounded-none bg-[#c4a87c] px-7 font-semibold text-[#2c2420] hover:bg-[#dfc49b]";
+import { Separator } from "@/components/ui/separator";
+import { useEffect, useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Star,
+  Leaf,
+  Wine,
+  Sun,
+  Waves,
+} from "lucide-react";
+import { useInView } from "@/hooks/use-in-view";
 
 export default function Home() {
+  const [scrollY, setScrollY] = useState(0);
+  const [currentImage, setCurrentImage] = useState(0);
+
+  const heroImages = [
+    "/images/hero/1-1770422000726.webp",
+    "/images/hero/3-1770422066866.webp",
+  ];
+
+  // Track scroll for parallax fade effect on hero image
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Rotate hero images every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 7000);
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
+
+  // Scroll-triggered animation refs for each section (Kamezí-style reveals)
+  const { ref: philosophyRef, isInView: philosophyInView } =
+    useInView<HTMLElement>({ threshold: 0.2 });
+  const { ref: roomsHeaderRef, isInView: roomsHeaderInView } =
+    useInView<HTMLDivElement>({ threshold: 0.3 });
+  const { ref: roomsFeaturedRef, isInView: roomsFeaturedInView } =
+    useInView<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: roomsSmallRef, isInView: roomsSmallInView } =
+    useInView<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: amenitiesImageRef, isInView: amenitiesImageInView } =
+    useInView<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: amenitiesContentRef, isInView: amenitiesContentInView } =
+    useInView<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: locationRef, isInView: locationInView } = useInView<HTMLElement>(
+    { threshold: 0.3 },
+  );
+  const { ref: ctaRef, isInView: ctaInView } = useInView<HTMLElement>({
+    threshold: 0.3,
+  });
+
   return (
-    <LandingReveals>
-      <section aria-labelledby="hotel-heading" className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center justify-center overflow-hidden bg-[#2c2420] px-4 py-28 text-center text-[#fffaf3]">
-        <HeroPhotos />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/25 via-black/60 to-black/35" />
+    <div className="flex flex-col -mt-20">
+      {/* ═══ HERO — Full viewport with dark overlay, adapted from V1 cinematic style ═══ */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {heroImages.map((img, i) => (
+          <div
+            key={img}
+            className="absolute inset-0 transition-opacity duration-1500"
+            style={{
+              opacity:
+                currentImage === i ? Math.max(0.3, 1 - scrollY / 600) : 0,
+            }}
+          >
+            <Image
+              src={img}
+              alt="Hotel hero"
+              fill
+              className="object-cover"
+              priority={i === 0}
+              sizes="100vw"
+            />
+          </div>
+        ))}
+        <div className="absolute inset-0 bg-black/10 " />
 
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <p className="mb-5 text-xs font-medium tracking-[0.3em] uppercase sm:text-sm">
-            Missiria, Rethymno, Crete
+        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+          {/* Thin horizontal rule as a luxury design accent */}
+          <div className="w-16 h-px bg-white/40 mx-auto mb-8" />
+          <p className="text-xs md:text-sm tracking-[0.4em] uppercase text-white/60 mb-6">
+            A Retreat Like No Other
           </p>
-          <h1 id="hotel-heading" className="mx-auto max-w-[14ch] text-5xl leading-[0.98] font-light tracking-tight sm:text-7xl lg:text-8xl">
-            {hotelName}
+          <h1 className="text-5xl md:text-8xl lg:text-9xl font-extralight tracking-tight text-white mb-8 leading-[0.9]">
+            Stillness
+            <span className="block text-white/40 italic font-light">
+              &amp; Splendor
+            </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-white sm:text-lg">
-            Palm-shaded gardens, pools for all ages, and the beach a short walk away.
-          </p>
-          <Button asChild size="lg" className={bookingButtonClass + " mt-8 h-12"}>
-            <a href={bookingUrl}>Check availability <ArrowUpRight aria-hidden="true" /></a>
+          <div className="w-16 h-px bg-white/40 mx-auto mt-8 mb-10" />
+          <Button
+            size="lg"
+            className="bg-transparent border border-white/30 text-white hover:bg-white hover:text-gray-900 transition-all duration-500 px-10 tracking-widest text-xs uppercase"
+          >
+            Reserve Your Stay
           </Button>
         </div>
 
-        <a
-          href="#about"
-          aria-label="Explore the hotel"
-          className="absolute bottom-4 left-4 z-10 grid size-11 place-items-center rounded-full border border-white/60 text-white hover:bg-black/50 sm:bottom-6 sm:left-6"
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+          <ArrowDown className="h-5 w-5 text-[#f5f0eb]/40" />
+        </div>
+      </section>
+
+      {/* ═══ PHILOSOPHY — Centered text on warm background ═══ */}
+      <section ref={philosophyRef} className="py-24 md:py-40 bg-white px-4">
+        <div
+          className={`max-w-3xl mx-auto text-center transition-all duration-1000 ${
+            philosophyInView
+              ? "animate-in fade-in slide-in-from-bottom-4"
+              : "opacity-0 translate-y-4"
+          }`}
         >
-          <ArrowDown aria-hidden="true" className="size-5" />
-        </a>
-      </section>
-
-      <section id="about" tabIndex={-1} aria-labelledby="about-heading" className="scroll-mt-20 bg-white px-4 py-20 text-center text-[#2c2420] sm:px-6 lg:py-28">
-        <div data-reveal className="mx-auto max-w-2xl">
-          <h2 id="about-heading" className="text-3xl font-light tracking-tight sm:text-5xl">
-            A garden stay near the sea
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#6e5d50] sm:text-lg">
-            In the neighbourhood of Missiria, May Beach Hotel is set among palm-lined gardens about 200 metres from the beach.
-            Rethymno is about four kilometres away.
-          </p>
-        </div>
-      </section>
-
-      <section id="rooms" tabIndex={-1} aria-labelledby="rooms-heading" className="scroll-mt-20 bg-[#f5f0eb] px-4 py-20 text-[#2c2420] sm:px-6 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div data-reveal className="mb-9 flex flex-wrap items-end justify-between gap-5">
-            <h2 id="rooms-heading" className="text-3xl font-light tracking-tight sm:text-5xl">
-              Rooms
-            </h2>
-            <a href={bookingUrl} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">
-              View room availability <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
-          </div>
-
-          <ul className="grid gap-7 md:grid-cols-3 lg:gap-9">
-            {rooms.map((room) => (
-              <li key={room.name} data-reveal>
-                <div className="relative aspect-[3/2] overflow-hidden bg-[#e7dcd0]">
-                  <Image
-                    src={room.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 390px, (min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <h3 className="mt-4 text-xl font-medium tracking-tight">{room.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#6e5d50]">{room.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="amenities" tabIndex={-1} aria-labelledby="amenities-heading" className="grid scroll-mt-20 bg-white text-[#2c2420] lg:grid-cols-2">
-        <div className="relative aspect-[4/3] bg-[#e7dcd0] sm:aspect-video lg:aspect-auto">
-          <Image
-            src="/images/property/pool.webp"
-            alt="Outdoor pool at May Beach Hotel"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
+          <Star
+            className="h-5 w-5 text-[#c4a87c] mx-auto mb-8"
+            strokeWidth={1}
           />
-        </div>
-
-        <div data-reveal className="px-4 py-16 sm:px-8 lg:px-16 lg:py-24">
-          <h2 id="amenities-heading" className="text-3xl font-light tracking-tight sm:text-5xl">
-            Around the hotel
-          </h2>
-          <ul className="mt-8 space-y-6">
-            {amenities.map(({ icon: Icon, name, detail }) => (
-              <li key={name} className="flex items-start gap-4">
-                <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#795c3f]" />
-                <div>
-                  <h3 className="font-medium">{name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6e5d50]">{detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="location" tabIndex={-1} aria-labelledby="location-heading" className="scroll-mt-20 bg-[#f5f0eb] px-4 py-16 text-[#2c2420] sm:px-6 lg:px-8 lg:py-24">
-        <div data-reveal className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-7">
-          <div>
-            <h2 id="location-heading" className="text-3xl font-light tracking-tight sm:text-5xl">
-              Find us in Missiria
-            </h2>
-            <address className="mt-5 text-base leading-relaxed text-[#6e5d50] not-italic">
-              122 Machis Kritis Street<br />
-              Missiria, 741 00 Rethymno, Crete, Greece
-            </address>
-          </div>
-          <Button asChild variant="outline" size="lg" className="h-11 rounded-none border-[#795c3f] bg-transparent text-[#2c2420]">
-            <a href={directionsUrl}>Get directions <ArrowUpRight aria-hidden="true" /></a>
-          </Button>
-        </div>
-      </section>
-
-      <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="scroll-mt-20 bg-[#2c2420] px-4 py-20 text-center text-[#f5f0eb] sm:px-6 lg:py-24">
-        <div data-reveal className="mx-auto max-w-2xl">
-          <h2 id="contact-heading" className="text-3xl font-light tracking-tight sm:text-5xl">
-            Plan your stay
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#e7dcd0]">
-            For questions about the hotel, call reception at{" "}
-            <a href={hotelPhone.href} className="break-keep font-medium text-white underline underline-offset-4">
-              {hotelPhone.label}
-            </a>.
+          <blockquote className="text-2xl md:text-4xl font-extralight text-[#2c2420] leading-relaxed italic mb-8">
+            &ldquo;Luxury is in each detail. It is equally as much about the
+            things you don&apos;t see as much as those you do.&rdquo;
+          </blockquote>
+          <Separator className="w-16 mx-auto bg-[#c4a87c]/30 mb-6" />
+          <p className="text-xs tracking-[0.4em] uppercase text-[#8a7968]">
+            Our Philosophy
           </p>
-          <Button asChild size="lg" className={bookingButtonClass + " mt-7 h-12"}>
-            <a href={bookingUrl}>Book your stay <ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      </section>
+
+      {/* ═══ ROOMS — Staggered cards with warm palette ═══ */}
+      <section className="py-20 md:py-32 bg-[#f5f0eb] px-4">
+        <div className="max-w-7xl mx-auto">
+          <div
+            ref={roomsHeaderRef}
+            className={`flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-24 transition-all duration-700 ${
+              roomsHeaderInView
+                ? "animate-in fade-in slide-in-from-bottom-4"
+                : "opacity-0 translate-y-4"
+            }`}
+          >
+            <div>
+              <p className="text-xs tracking-[0.4em] uppercase text-[#8a7968] mb-3">
+                Accommodations
+              </p>
+              <h2 className="text-4xl md:text-5xl font-extralight text-[#2c2420] leading-tight">
+                Rooms &amp; Suites
+              </h2>
+            </div>
+            <Link
+              href="/rooms"
+              className="mt-4 md:mt-0 flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#8a7968] hover:text-[#2c2420] transition-colors group"
+            >
+              View All
+              <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          {/* Staggered layout — first card is large, next two are smaller and offset */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+            {/* Featured room — spans 7 columns */}
+            <div
+              ref={roomsFeaturedRef}
+              className={`md:col-span-7 group cursor-pointer transition-all duration-700 delay-150 ${
+                roomsFeaturedInView
+                  ? "animate-in fade-in slide-in-from-bottom-6"
+                  : "opacity-0 translate-y-6"
+              }`}
+            >
+              <div className="relative overflow-hidden mb-6">
+                <div className="aspect-[4/3] bg-[url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1600')] bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.03]" />
+              </div>
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="text-2xl font-extralight text-[#2c2420] mb-1">
+                    The Grand Suite
+                  </h3>
+                  <p className="text-sm font-light text-[#8a7968]">
+                    Panoramic views, private terrace, 85m²
+                  </p>
+                </div>
+                <span className="text-xs tracking-wider text-[#c4a87c] mt-1">
+                  From €480
+                </span>
+              </div>
+            </div>
+
+            {/* Two smaller rooms — stacked in 5 columns, offset down */}
+            <div
+              ref={roomsSmallRef}
+              className={`md:col-span-5 flex flex-col gap-6 md:gap-8 md:pt-16 transition-all duration-700 delay-300 ${
+                roomsSmallInView
+                  ? "animate-in fade-in slide-in-from-bottom-6"
+                  : "opacity-0 translate-y-6"
+              }`}
+            >
+              {[
+                {
+                  name: "The Olive Room",
+                  detail: "Garden views, king bed, 42m²",
+                  image: "photo-1582719478250-c89cae4dc85b",
+                  price: "From €260",
+                },
+                {
+                  name: "The Stone Villa",
+                  detail: "Private pool, full kitchen, 120m²",
+                  image: "photo-1591088398332-8a7791972843",
+                  price: "From €680",
+                },
+              ].map((room) => (
+                <div key={room.name} className="group cursor-pointer">
+                  <div className="relative overflow-hidden mb-4">
+                    <div
+                      className={`aspect-[3/2] bg-[url('https://images.unsplash.com/${room.image}?q=80&w=1200')] bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.03]`}
+                    />
+                  </div>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className="text-lg font-extralight text-[#2c2420] mb-1">
+                        {room.name}
+                      </h3>
+                      <p className="text-sm font-light text-[#8a7968]">
+                        {room.detail}
+                      </p>
+                    </div>
+                    <span className="text-xs tracking-wider text-[#c4a87c] mt-1">
+                      {room.price}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ AMENITIES — Split: image left, list right ═══ */}
+      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[80vh]">
+        {/* Left: atmospheric image */}
+        <div
+          ref={amenitiesImageRef}
+          className={`relative min-h-[40vh] md:min-h-0 transition-all duration-1000 ${
+            amenitiesImageInView
+              ? "animate-in fade-in slide-in-from-left-8"
+              : "opacity-0 -translate-x-8"
+          }`}
+        >
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540555700478-4be289fbec6b?q=80&w=2940')] bg-cover bg-center" />
+          <div className="absolute inset-0 bg-[#2c2420]/10" />
+        </div>
+
+        {/* Right: amenities list with warm background */}
+        <div
+          ref={amenitiesContentRef}
+          className={`flex items-center bg-white px-8 md:px-16 py-20 md:py-0 transition-all duration-1000 delay-200 ${
+            amenitiesContentInView
+              ? "animate-in fade-in slide-in-from-right-8"
+              : "opacity-0 translate-x-8"
+          }`}
+        >
+          <div className="max-w-md">
+            <p className="text-xs tracking-[0.4em] uppercase text-[#8a7968] mb-3">
+              Experiences
+            </p>
+            <h2 className="text-4xl md:text-5xl font-extralight text-[#2c2420] mb-12 leading-tight">
+              Moments
+              <br />
+              Worth Savoring
+            </h2>
+
+            <div className="space-y-8">
+              {[
+                {
+                  icon: Waves,
+                  title: "Infinity Pool",
+                  desc: "Heated year-round with panoramic views",
+                },
+                {
+                  icon: Leaf,
+                  title: "Botanical Spa",
+                  desc: "Treatments using local botanicals",
+                },
+                {
+                  icon: Wine,
+                  title: "Wine Cellar",
+                  desc: "Curated selection of regional vintages",
+                },
+                {
+                  icon: Sun,
+                  title: "Sunrise Yoga",
+                  desc: "Daily sessions on the terrace",
+                },
+              ].map((amenity) => (
+                <div
+                  key={amenity.title}
+                  className="flex items-start gap-5 group"
+                >
+                  <amenity.icon
+                    className="h-5 w-5 text-[#c4a87c] mt-0.5 flex-shrink-0"
+                    strokeWidth={1.5}
+                  />
+                  <div>
+                    <h3 className="text-base font-light text-[#2c2420] mb-1">
+                      {amenity.title}
+                    </h3>
+                    <p className="text-sm font-light text-[#8a7968]">
+                      {amenity.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12">
+              <Link href="/amenities">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-[#2c2420] text-[#2c2420] hover:bg-[#2c2420] hover:text-[#f5f0eb] transition-all duration-500 px-8 tracking-widest text-xs uppercase"
+                >
+                  Discover More
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ LOCATION BANNER — Full-width with warm overlay ═══ */}
+      <section
+        ref={locationRef}
+        className="relative h-[50vh] flex items-center overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-[#2c2420]/30" />
+        <div
+          className={`relative z-10 px-4 w-full transition-all duration-1000 ${
+            locationInView
+              ? "animate-in fade-in slide-in-from-bottom-6"
+              : "opacity-0 translate-y-6"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p className="text-xs tracking-[0.4em] uppercase text-white/60 mb-3">
+                Our Location
+              </p>
+              <h2 className="text-3xl md:text-4xl font-extralight text-white leading-tight">
+                Where the Land Meets the Sea
+              </h2>
+            </div>
+            <Link href="/location">
+              <Button
+                size="lg"
+                className="bg-transparent border border-white/40 text-white hover:bg-white hover:text-[#2c2420] transition-all duration-500 px-8 tracking-widest text-xs uppercase"
+              >
+                Get Directions
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CTA — Warm earth-tone section ═══ */}
+      <section ref={ctaRef} className="py-24 md:py-40 bg-[#2c2420] px-4">
+        <div
+          className={`max-w-3xl mx-auto text-center transition-all duration-1000 ${
+            ctaInView ? "animate-in fade-in zoom-in-95" : "opacity-0 scale-95"
+          }`}
+        >
+          <Star
+            className="h-5 w-5 text-[#c4a87c] mx-auto mb-8"
+            strokeWidth={1}
+          />
+          <h2 className="text-4xl md:text-6xl font-extralight text-[#f5f0eb] mb-6 leading-tight">
+            Begin Your Story
+          </h2>
+          <p className="text-base font-light text-[#f5f0eb]/50 mb-10 max-w-xl mx-auto leading-relaxed">
+            Every stay writes a new chapter. Let yours begin with us—where every
+            detail is a thoughtful gesture of welcome.
+          </p>
+          <Button
+            size="lg"
+            className="bg-[#c4a87c] text-[#2c2420] hover:bg-[#d4b88c] transition-all duration-300 px-12 tracking-widest text-xs uppercase"
+          >
+            Reserve Now
           </Button>
         </div>
       </section>
-    </LandingReveals>
+    </div>
   );
 }
