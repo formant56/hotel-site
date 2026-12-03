@@ -51,7 +51,7 @@ export function HeroPhotos() {
           alt=""
           fill
           sizes="100vw"
-          loading="eager"
+          loading="lazy"
           onLoad={() => setSecondPhotoReady(true)}
           className="object-cover motion-safe:transition-opacity motion-safe:duration-1000"
           style={{ opacity: !reducedMotion && showSecondPhoto && secondPhotoReady ? 1 : 0 }}
