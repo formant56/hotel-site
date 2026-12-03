@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { bookingUrl } from "@/lib/booking";
 import { Menu, X } from "lucide-react";
 
 export function Header() {
@@ -58,6 +59,7 @@ export function Header() {
           {/* CTA Button */}
           <div className="hidden md:flex">
             <Button
+              asChild
               size="lg"
               className={`text-xl rounded-none
                ${
@@ -67,7 +69,7 @@ export function Header() {
                }
               `}
             >
-              BOOK
+              <a href={bookingUrl}>BOOK</a>
             </Button>
           </div>
 
@@ -102,10 +104,11 @@ export function Header() {
                 </Link>
               ))}
               <Button
+                asChild
                 size="lg"
                 className="bg-gray-900 hover:bg-gray-800 w-full mt-4"
               >
-                Book Now
+                <a href={bookingUrl}>Book Now</a>
               </Button>
             </div>
           </div>

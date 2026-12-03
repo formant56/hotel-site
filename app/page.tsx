@@ -15,6 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { bookingUrl } from "@/lib/booking";
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -110,10 +111,11 @@ export default function Home() {
           </h1>
           <div className="w-16 h-px bg-white/40 mx-auto mt-8 mb-10" />
           <Button
+            asChild
             size="lg"
             className="bg-transparent border border-white/30 text-white hover:bg-white hover:text-gray-900 transition-all duration-500 px-10 tracking-widest text-xs uppercase"
           >
-            Reserve Your Stay
+            <a href={bookingUrl}>Reserve Your Stay</a>
           </Button>
         </div>
 
@@ -399,10 +401,11 @@ export default function Home() {
             detail is a thoughtful gesture of welcome.
           </p>
           <Button
+            asChild
             size="lg"
             className="bg-[#c4a87c] text-[#2c2420] hover:bg-[#d4b88c] transition-all duration-300 px-12 tracking-widest text-xs uppercase"
           >
-            Reserve Now
+            <a href={bookingUrl}>Reserve Now</a>
           </Button>
         </div>
       </section>

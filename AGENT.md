@@ -3,8 +3,8 @@
 ## Project
 
 - The site uses the Next.js App Router, TypeScript, Tailwind CSS, and shadcn/ui. Vercel is the deployment target. Use Next.js image optimization for site photography.
-- The homepage is the primary entry point. The current design baseline is the “Stillness & Splendor” landing page from `41e06c7`. Its navigation and booking controls include placeholders for future iterations.
-- Use the live reservation engine when wiring booking links. Keep rates, availability, and payments on the reservation site. [May Beach Hotel reservations](https://mayhotel.reserve-online.net/)
+- The homepage is the primary entry point. The current design baseline is the “Stillness & Splendor” landing page from `41e06c7`. The other navigation routes are planned for future iterations.
+- All booking buttons use the shared URL in `lib/booking.ts`. Keep rates, availability, and payments on the reservation site. [May Beach Hotel reservations](https://mayhotel.reserve-online.net/)
 - Verify room names, facilities, and contact details against the hotel's published information. Use approved images for specific rooms and keep image sources documented.
 - The hotel approved reuse of its WebHotelier room and pool photos. The optimized files are available in `d6e8617`. [Published property information](https://mayhotel.reserve-online.net/about)
 
