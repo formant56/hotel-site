@@ -9,11 +9,11 @@ const bookingBenefits =
 export function HeroBookingBar() {
   return (
     <div
-      className={`${styles.bar} relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-stretch text-white`}
+      className={`${styles.bar} relative z-10 grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-stretch text-white md:min-h-10 md:grid-cols-[auto_minmax(0,1fr)_auto]`}
     >
       <Button
         asChild
-        className="h-full min-h-11 rounded-none bg-white px-4 text-xs tracking-[0.22em] text-[#2c2420] hover:bg-white/90 focus-visible:ring-inset focus-visible:ring-[#2c2420] sm:min-h-10 sm:text-sm"
+        className="hidden h-full rounded-none bg-white px-4 text-sm tracking-[0.22em] text-[#2c2420] hover:bg-white/90 focus-visible:ring-inset focus-visible:ring-[#2c2420] md:inline-flex"
       >
         <a href={bookingUrl}>BOOK WITH US</a>
       </Button>
