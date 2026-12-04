@@ -6,7 +6,10 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { bookingUrl } from "@/lib/booking";
 import { Menu, X } from "lucide-react";
+import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
+
+const goldBookingColors = "bg-[#9d7e55] text-[#1c1511] hover:bg-[#ad9066]";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,8 +19,12 @@ export function Header() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 100);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const frame = window.requestAnimationFrame(handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const navigation = [
@@ -35,13 +42,20 @@ export function Header() {
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          <Link href="/" className="shrink-0">
+          <Link href="/" aria-label="May Beach Hotel" className="grid shrink-0">
             <Image
               src={hotelLogo}
-              alt="May Beach Hotel"
+              alt=""
               loading="eager"
               unoptimized
-              className={`h-12 w-auto sm:h-14 ${scrolled ? "brightness-0" : "drop-shadow-md"}`}
+              className={`col-start-1 row-start-1 h-12 w-auto justify-self-start drop-shadow-md motion-safe:transition-opacity sm:h-14 ${scrolled ? "opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src={goldHotelLogo}
+              alt=""
+              loading="eager"
+              unoptimized
+              className={`col-start-1 row-start-1 h-12 w-auto justify-self-start motion-safe:transition-opacity sm:h-14 ${scrolled ? "opacity-100" : "opacity-0"}`}
             />
           </Link>
 
@@ -63,13 +77,7 @@ export function Header() {
             <Button
               asChild
               size="lg"
-              className={`text-xl rounded-none
-               ${
-                 scrolled
-                   ? "bg-gray-900 hover:bg-gray-800"
-                   : "bg-white text-gray-900 hover:bg-gray-100 transition-all"
-               }
-              `}
+              className={`rounded-none text-xl ${scrolled ? goldBookingColors : "bg-white text-gray-900 hover:bg-gray-100"}`}
             >
               <a href={bookingUrl}>BOOK</a>
             </Button>
@@ -108,7 +116,7 @@ export function Header() {
               <Button
                 asChild
                 size="lg"
-                className="bg-gray-900 hover:bg-gray-800 w-full mt-4"
+                className={`mt-4 w-full ${scrolled ? goldBookingColors : "bg-gray-900 hover:bg-gray-800"}`}
               >
                 <a href={bookingUrl}>Book Now</a>
               </Button>
