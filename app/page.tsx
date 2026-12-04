@@ -17,6 +17,7 @@ import { HeroBookingBar } from "@/components/landing/hero-booking-bar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { bookingUrl } from "@/lib/booking";
+import poolPhoto from "@/public/images/property/pool.webp";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -54,7 +55,7 @@ export default function Home() {
 
   // Scroll-triggered animation refs for each section (Kamezí-style reveals)
   const { ref: philosophyRef, isInView: philosophyInView } =
-    useInView<HTMLElement>({ threshold: 0.2 });
+    useInView<HTMLQuoteElement>({ threshold: 0.2 });
   const { ref: roomsHeaderRef, isInView: roomsHeaderInView } =
     useInView<HTMLDivElement>({ threshold: 0.3 });
   const { ref: roomsFeaturedRef, isInView: roomsFeaturedInView } =
@@ -65,10 +66,10 @@ export default function Home() {
     useInView<HTMLDivElement>({ threshold: 0.2 });
   const { ref: amenitiesContentRef, isInView: amenitiesContentInView } =
     useInView<HTMLDivElement>({ threshold: 0.2 });
-  const { ref: locationRef, isInView: locationInView } = useInView<HTMLElement>(
+  const { ref: locationRef, isInView: locationInView } = useInView<HTMLDivElement>(
     { threshold: 0.3 },
   );
-  const { ref: ctaRef, isInView: ctaInView } = useInView<HTMLElement>({
+  const { ref: ctaRef, isInView: ctaInView } = useInView<HTMLDivElement>({
     threshold: 0.3,
   });
 
@@ -116,19 +117,22 @@ export default function Home() {
       </section>
 
       {/* ═══ PHILOSOPHY — Centered text on warm background ═══ */}
-      <section ref={philosophyRef} className="py-24 md:py-40 bg-white px-4">
+      <section className="py-24 md:py-40 bg-white px-4">
         <div
           className={`max-w-3xl mx-auto text-center transition-all duration-1000 ${
             philosophyInView
-              ? "animate-in fade-in slide-in-from-bottom-4"
-              : "opacity-0 translate-y-4"
+              ? "motion-safe:animate-in fade-in slide-in-from-bottom-4"
+              : ""
           }`}
         >
           <Star
             className="h-5 w-5 text-[#c4a87c] mx-auto mb-8"
             strokeWidth={1}
           />
-          <blockquote className="text-2xl md:text-4xl font-extralight text-[#2c2420] leading-relaxed italic mb-8">
+          <blockquote
+            ref={philosophyRef}
+            className="text-2xl md:text-4xl font-extralight text-[#2c2420] leading-relaxed italic mb-8"
+          >
             &ldquo;Luxury is in each detail. It is equally as much about the
             things you don&apos;t see as much as those you do.&rdquo;
           </blockquote>
@@ -146,8 +150,8 @@ export default function Home() {
             ref={roomsHeaderRef}
             className={`flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-24 transition-all duration-700 ${
               roomsHeaderInView
-                ? "animate-in fade-in slide-in-from-bottom-4"
-                : "opacity-0 translate-y-4"
+                ? "motion-safe:animate-in fade-in slide-in-from-bottom-4"
+                : ""
             }`}
           >
             <div>
@@ -174,8 +178,8 @@ export default function Home() {
               ref={roomsFeaturedRef}
               className={`md:col-span-7 group cursor-pointer transition-all duration-700 delay-150 ${
                 roomsFeaturedInView
-                  ? "animate-in fade-in slide-in-from-bottom-6"
-                  : "opacity-0 translate-y-6"
+                  ? "motion-safe:animate-in fade-in slide-in-from-bottom-6"
+                  : ""
               }`}
             >
               <div className="relative overflow-hidden mb-6">
@@ -201,8 +205,8 @@ export default function Home() {
               ref={roomsSmallRef}
               className={`md:col-span-5 flex flex-col gap-6 md:gap-8 md:pt-16 transition-all duration-700 delay-300 ${
                 roomsSmallInView
-                  ? "animate-in fade-in slide-in-from-bottom-6"
-                  : "opacity-0 translate-y-6"
+                  ? "motion-safe:animate-in fade-in slide-in-from-bottom-6"
+                  : ""
               }`}
             >
               {[
@@ -222,7 +226,10 @@ export default function Home() {
                 <div key={room.name} className="group cursor-pointer">
                   <div className="relative overflow-hidden mb-4">
                     <div
-                      className={`aspect-[3/2] bg-[url('https://images.unsplash.com/${room.image}?q=80&w=1200')] bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.03]`}
+                      className="aspect-[3/2] bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.03]"
+                      style={{
+                        backgroundImage: `url(https://images.unsplash.com/${room.image}?q=80&w=1200)`,
+                      }}
                     />
                   </div>
                   <div className="flex items-start justify-between">
@@ -252,11 +259,17 @@ export default function Home() {
           ref={amenitiesImageRef}
           className={`relative min-h-[40vh] md:min-h-0 transition-all duration-1000 ${
             amenitiesImageInView
-              ? "animate-in fade-in slide-in-from-left-8"
-              : "opacity-0 -translate-x-8"
+              ? "motion-safe:animate-in fade-in slide-in-from-left-8"
+              : ""
           }`}
         >
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540555700478-4be289fbec6b?q=80&w=2940')] bg-cover bg-center" />
+          <Image
+            src={poolPhoto}
+            alt="Outdoor pool at May Beach Hotel"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
           <div className="absolute inset-0 bg-[#2c2420]/10" />
         </div>
 
@@ -265,8 +278,8 @@ export default function Home() {
           ref={amenitiesContentRef}
           className={`flex items-center bg-white px-8 md:px-16 py-20 md:py-0 transition-all duration-1000 delay-200 ${
             amenitiesContentInView
-              ? "animate-in fade-in slide-in-from-right-8"
-              : "opacity-0 translate-x-8"
+              ? "motion-safe:animate-in fade-in slide-in-from-right-8"
+              : ""
           }`}
         >
           <div className="max-w-md">
@@ -338,17 +351,15 @@ export default function Home() {
       </section>
 
       {/* ═══ LOCATION BANNER — Full-width with warm overlay ═══ */}
-      <section
-        ref={locationRef}
-        className="relative h-[50vh] flex items-center overflow-hidden"
-      >
+      <section className="relative h-[50vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940')] bg-cover bg-center" />
         <div className="absolute inset-0 bg-[#2c2420]/30" />
         <div
+          ref={locationRef}
           className={`relative z-10 px-4 w-full transition-all duration-1000 ${
             locationInView
-              ? "animate-in fade-in slide-in-from-bottom-6"
-              : "opacity-0 translate-y-6"
+              ? "motion-safe:animate-in fade-in slide-in-from-bottom-6"
+              : ""
           }`}
         >
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -373,10 +384,11 @@ export default function Home() {
       </section>
 
       {/* ═══ CTA — Warm earth-tone section ═══ */}
-      <section ref={ctaRef} className="py-24 md:py-40 bg-[#2c2420] px-4">
+      <section className="py-24 md:py-40 bg-[#2c2420] px-4">
         <div
+          ref={ctaRef}
           className={`max-w-3xl mx-auto text-center transition-all duration-1000 ${
-            ctaInView ? "animate-in fade-in zoom-in-95" : "opacity-0 scale-95"
+            ctaInView ? "motion-safe:animate-in fade-in zoom-in-95" : ""
           }`}
         >
           <Star
