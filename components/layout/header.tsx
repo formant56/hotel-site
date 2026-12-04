@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { bookingUrl } from "@/lib/booking";
 import { Menu, X } from "lucide-react";
+import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -33,23 +35,23 @@ export function Header() {
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link
-              href="/"
-              className={`text-2xl font-nomral tracking-wide transition-colors ${scrolled ? "text-gray-900" : "text-white"}`}
-            >
-              Hotel
-            </Link>
-          </div>
+          <Link href="/" className="shrink-0">
+            <Image
+              src={hotelLogo}
+              alt="May Beach Hotel"
+              loading="eager"
+              unoptimized
+              className={`h-12 w-auto sm:h-14 ${scrolled ? "brightness-0" : "drop-shadow-md"}`}
+            />
+          </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          <div className="hidden items-center gap-4 md:flex lg:gap-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-xl font-normal transition-colors ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
+                className={`text-base font-normal transition-colors lg:text-xl ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 {item.name}
               </Link>
