@@ -9,7 +9,7 @@ import { Menu, X } from "lucide-react";
 import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
 
-const goldBookingColors = "bg-[#9d7e55] text-[#1c1511] hover:bg-[#ad9066]";
+const goldBookingColors = "bg-[#b38d48] text-[#1c1511] hover:bg-[#b99759]";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,14 +48,14 @@ export function Header() {
               alt=""
               loading="eager"
               unoptimized
-              className={`col-start-1 row-start-1 h-12 w-auto justify-self-start drop-shadow-md motion-safe:transition-opacity sm:h-14 ${scrolled ? "opacity-0" : "opacity-100"}`}
+              className={`col-start-1 row-start-1 h-14 w-auto justify-self-start drop-shadow-md motion-safe:transition-opacity sm:h-16 ${scrolled ? "opacity-0" : "opacity-100"}`}
             />
             <Image
               src={goldHotelLogo}
               alt=""
               loading="eager"
               unoptimized
-              className={`col-start-1 row-start-1 h-12 w-auto justify-self-start motion-safe:transition-opacity sm:h-14 ${scrolled ? "opacity-100" : "opacity-0"}`}
+              className={`col-start-1 row-start-1 h-14 w-auto justify-self-start motion-safe:transition-opacity sm:h-16 ${scrolled ? "opacity-100" : "opacity-0"}`}
             />
           </Link>
 
