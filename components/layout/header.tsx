@@ -9,7 +9,8 @@ import { Menu, X } from "lucide-react";
 import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
 
-const goldBookingColors = "bg-[#b38d48] text-[#1c1511] hover:bg-[#b99759]";
+const goldBookingColors =
+  "bg-[#ba9655] text-white text-shadow-[0_1px_2px_#634614,0_0_1px_#634614] hover:bg-[#c09c5f]";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
