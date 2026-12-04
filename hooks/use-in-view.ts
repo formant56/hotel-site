@@ -46,18 +46,18 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
           hasTriggered.current = true;
           setIsInView(true);
           // Disconnect after first trigger if triggerOnce
           if (triggerOnce) {
             observer.disconnect();
           }
-        } else if (!triggerOnce) {
+        } else if (!entry.isIntersecting && !triggerOnce) {
           setIsInView(false);
         }
       },
-      { threshold, rootMargin },
+      { threshold: [0, threshold], rootMargin },
     );
 
     observer.observe(element);
