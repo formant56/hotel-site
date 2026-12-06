@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Dialog as DialogPrimitive, Popover } from "radix-ui";
+import { ArrowUpRight, X } from "lucide-react";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
+  DialogDescription,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
@@ -33,8 +34,8 @@ const navigation = [
 
 function LanguagePicker() {
   return (
-    <Popover.Root>
-      <Popover.Trigger asChild>
+    <Dialog>
+      <DialogTrigger asChild>
         <button
           type="button"
           aria-label="Languages (English)"
@@ -42,24 +43,34 @@ function LanguagePicker() {
         >
           EN
         </button>
-      </Popover.Trigger>
-      <Popover.Content
-        aria-label="Languages"
-        align="end"
-        sideOffset={10}
-        className="z-10 min-w-44 border border-[#ded3c6] bg-white px-5 py-4 text-sm text-[#2c2420] shadow-lg motion-safe:data-[state=open]:animate-in motion-safe:fade-in"
-      >
-        <ul className="space-y-2">
-          <li>Greek</li>
-          <li lang="de">Deutsch</li>
-          <li lang="fr">Français</li>
-          <li lang="it">Italiano</li>
-        </ul>
-        <p className="mt-3 border-t border-[#ded3c6] pt-3 text-xs text-[#6e5e50]">
-          Translations coming soon.
-        </p>
-      </Popover.Content>
-    </Popover.Root>
+      </DialogTrigger>
+      <DialogPortal>
+        <div aria-hidden="true" className="pointer-events-auto fixed inset-0 z-[70] bg-[#2c2420]/35" />
+        <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-[71] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-[#ded3c6] bg-[#f5f0eb] p-6 text-[#2c2420] shadow-xl outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out sm:p-9">
+          <DialogTitle className="pr-12 text-2xl font-light sm:text-3xl">
+            Select a language
+          </DialogTitle>
+          <ul className="mt-5 divide-y divide-[#ded3c6] border-y border-[#ded3c6] text-lg sm:mt-6 sm:text-xl">
+            <li className="py-2.5">Greek</li>
+            <li className="py-2.5" lang="de">Deutsch</li>
+            <li className="py-2.5" lang="fr">Français</li>
+            <li className="py-2.5" lang="it">Italiano</li>
+          </ul>
+          <DialogDescription className="mt-4 text-sm text-[#6e5e50]">
+            Translations coming soon.
+          </DialogDescription>
+          <DialogClose asChild>
+            <button
+              type="button"
+              aria-label="Close language selection"
+              className="absolute top-3 right-3 grid size-11 place-items-center hover:bg-[#e8dfd3] sm:top-5 sm:right-5"
+            >
+              <X aria-hidden="true" className="size-6" strokeWidth={1.5} />
+            </button>
+          </DialogClose>
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   );
 }
 
