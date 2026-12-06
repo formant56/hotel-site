@@ -76,7 +76,7 @@ export default function Home() {
   return (
     <div className="flex flex-col -mt-20">
       {/* ═══ HERO — Full viewport with dark overlay, adapted from V1 cinematic style ═══ */}
-      <section className="relative grid min-h-svh grid-rows-[1fr_auto] items-center overflow-hidden">
+      <section id="gallery" className="relative grid min-h-svh grid-rows-[1fr_auto] items-center overflow-hidden">
         {heroImages.map((img, i) => (
           <div
             key={img}
@@ -117,7 +117,7 @@ export default function Home() {
       </section>
 
       {/* ═══ PHILOSOPHY — Centered text on warm background ═══ */}
-      <section className="py-24 md:py-40 bg-white px-4">
+      <section id="about" className="scroll-mt-24 py-24 md:py-40 bg-white px-4">
         <div
           className={`max-w-3xl mx-auto text-center transition-all duration-1000 ${
             philosophyInView
@@ -144,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* ═══ ROOMS — Staggered cards with warm palette ═══ */}
-      <section className="py-20 md:py-32 bg-[#f5f0eb] px-4">
+      <section id="rooms" className="scroll-mt-24 py-20 md:py-32 bg-[#f5f0eb] px-4">
         <div className="max-w-7xl mx-auto">
           <div
             ref={roomsHeaderRef}
@@ -253,7 +253,7 @@ export default function Home() {
       </section>
 
       {/* ═══ AMENITIES — Split: image left, list right ═══ */}
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[80vh] overflow-hidden">
+      <section id="amenities" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 min-h-[80vh] overflow-hidden">
         {/* Left: atmospheric image */}
         <div
           ref={amenitiesImageRef}
@@ -351,7 +351,7 @@ export default function Home() {
       </section>
 
       {/* ═══ LOCATION BANNER — Full-width with warm overlay ═══ */}
-      <section className="relative h-[50vh] flex items-center overflow-hidden">
+      <section id="location" className="scroll-mt-24 relative h-[50vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940')] bg-cover bg-center" />
         <div className="absolute inset-0 bg-[#2c2420]/30" />
         <div
