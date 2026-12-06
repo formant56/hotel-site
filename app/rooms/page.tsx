@@ -45,7 +45,7 @@ const rooms = [
 
 export default function RoomsPage() {
   return (
-    <div className="-mt-20 bg-[#f5f0eb] text-[#2c2420]">
+    <div className="-mt-20 bg-white text-[#2c2420]">
       <section className="relative grid min-h-svh place-items-center overflow-hidden bg-[#2c2420] px-5">
         <Image
           src={terracePhoto}
