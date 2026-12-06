@@ -116,7 +116,7 @@ function HeaderBar({
         )}
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
-          <LanguagePicker />
+          {!inMenu && <LanguagePicker />}
           <Button
             asChild
             className={`h-9 rounded-none px-3 text-xs tracking-[0.18em] sm:h-10 sm:px-5 sm:text-sm ${solid ? goldBookingColors : "bg-white text-[#2c2420] hover:bg-gray-100"}`}
