@@ -16,6 +16,7 @@ type RoomFeatureProps = {
 };
 
 const reveal = "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-1000 ease-out";
+const revealOptions = { rootMargin: "0px 0px -64px", threshold: 0, triggerOnce: true };
 
 export function RoomFeature({
   name,
@@ -26,26 +27,22 @@ export function RoomFeature({
   photoAlt,
   photoOnRight = false,
 }: RoomFeatureProps) {
-  const { ref: roomRef, isInView: photoInView } = useInView<HTMLElement>({
-    threshold: 0,
-    triggerOnce: true,
+  const { ref: roomRef, isInView: roomApproaching } = useInView<HTMLElement>({
+    ...revealOptions,
+    rootMargin: "0px 0px 64px",
   });
-  const { ref: titleTriggerRef, isInView: titleInView } = useInView<HTMLSpanElement>({
-    threshold: 0,
-    triggerOnce: true,
-  });
-  const { ref: descriptionTriggerRef, isInView: descriptionInView } = useInView<HTMLSpanElement>({
-    threshold: 0,
-    triggerOnce: true,
-  });
-  const pendingText = photoInView ? "motion-safe:opacity-0" : "";
+  const { ref: photoTriggerRef, isInView: photoInView } = useInView<HTMLSpanElement>(revealOptions);
+  const { ref: titleTriggerRef, isInView: titleInView } = useInView<HTMLSpanElement>(revealOptions);
+  const { ref: descriptionTriggerRef, isInView: descriptionInView } = useInView<HTMLSpanElement>(revealOptions);
+  const pendingReveal = roomApproaching ? "motion-safe:opacity-0" : "";
   const roomBookingUrl = new URL(bookingUrl);
   roomBookingUrl.searchParams.set("room", bookingCode);
 
   return (
     <article ref={roomRef} className="relative grid items-center gap-y-6 overflow-clip md:grid-cols-2">
+      <span ref={photoTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <div className={photoOnRight ? "md:order-last" : undefined}>
-        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView ? reveal : ""}`}>
+        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView ? reveal : pendingReveal}`}>
           <Image
             src={photo}
             alt={photoAlt}
@@ -59,8 +56,8 @@ export function RoomFeature({
         {/* The markers start 128px and 192px into the desktop row. On mobile they follow the stacked photo. */}
         <span ref={titleTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-0 md:top-[128px]" />
         <span ref={descriptionTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[64px] md:top-[192px]" />
-        <h2 className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingText}`}>{name}</h2>
-        <div className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingText}`}>
+        <h2 className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingReveal}`}>{name}</h2>
+        <div className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingReveal}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
           <Button
