@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/hooks/use-in-view";
 import { bookingUrl } from "@/lib/booking";
@@ -15,8 +16,16 @@ type RoomFeatureProps = {
   photoOnRight?: boolean;
 };
 
-const reveal = "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-1000 ease-out";
+const reveal = "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-[1600ms] ease-in-out";
 const revealOptions = { rootMargin: "0px 0px -64px", threshold: 0, triggerOnce: true };
+
+function subscribeToViewportHeight(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+const getViewportHeight = () => window.innerHeight;
+const getServerViewportHeight = () => 720;
 
 export function RoomFeature({
   name,
@@ -27,13 +36,20 @@ export function RoomFeature({
   photoAlt,
   photoOnRight = false,
 }: RoomFeatureProps) {
+  const viewportHeight = useSyncExternalStore(subscribeToViewportHeight, getViewportHeight, getServerViewportHeight);
   const { ref: roomRef, isInView: roomApproaching } = useInView<HTMLElement>({
     ...revealOptions,
     rootMargin: "0px 0px 64px",
   });
   const { ref: photoTriggerRef, isInView: photoInView } = useInView<HTMLSpanElement>(revealOptions);
-  const { ref: titleTriggerRef, isInView: titleInView } = useInView<HTMLSpanElement>(revealOptions);
-  const { ref: descriptionTriggerRef, isInView: descriptionInView } = useInView<HTMLSpanElement>(revealOptions);
+  const { ref: titleRef, isInView: titleInView } = useInView<HTMLHeadingElement>({
+    ...revealOptions,
+    rootMargin: `0px 0px -${Math.round(viewportHeight * 0.4)}px`,
+  });
+  const { ref: descriptionRef, isInView: descriptionInView } = useInView<HTMLDivElement>({
+    ...revealOptions,
+    rootMargin: `0px 0px -${Math.round(viewportHeight * 0.44)}px`,
+  });
   const pendingReveal = roomApproaching ? "motion-safe:opacity-0" : "";
   const roomBookingUrl = new URL(bookingUrl);
   roomBookingUrl.searchParams.set("room", bookingCode);
@@ -52,12 +68,9 @@ export function RoomFeature({
           />
         </div>
       </div>
-      <div className="relative mx-auto w-full max-w-md py-2 md:static md:w-5/6 md:py-6">
-        {/* The markers start 128px and 192px into the desktop row. On mobile they follow the stacked photo. */}
-        <span ref={titleTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-0 md:top-[128px]" />
-        <span ref={descriptionTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[64px] md:top-[192px]" />
-        <h2 className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingReveal}`}>{name}</h2>
-        <div className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingReveal}`}>
+      <div className="mx-auto w-full max-w-md py-2 md:w-5/6 md:py-6">
+        <h2 ref={titleRef} className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingReveal}`}>{name}</h2>
+        <div ref={descriptionRef} className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingReveal}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
           <Button
