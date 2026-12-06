@@ -16,7 +16,9 @@ type RoomFeatureProps = {
   photoOnRight?: boolean;
 };
 
-const reveal = "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-[1600ms] ease-in-out";
+const revealMotion = "motion-safe:animate-in fade-in slide-in-from-bottom-6 ease-in-out";
+const reveal = `${revealMotion} duration-[1600ms]`;
+const descriptionReveal = `${revealMotion} duration-[2200ms]`;
 const revealOptions = { rootMargin: "0px 0px -64px", threshold: 0, triggerOnce: true };
 
 function subscribeToViewportHeight(onChange: () => void) {
@@ -70,7 +72,7 @@ export function RoomFeature({
       </div>
       <div className="mx-auto w-full max-w-md py-2 md:w-5/6 md:py-6">
         <h2 ref={titleRef} className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingReveal}`}>{name}</h2>
-        <div ref={descriptionRef} className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingReveal}`}>
+        <div ref={descriptionRef} className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? descriptionReveal : pendingReveal}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
           <Button
