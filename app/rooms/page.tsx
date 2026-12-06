@@ -7,9 +7,9 @@ import familyPhoto from "@/public/images/rooms/family.webp";
 import { RoomFeature } from "./room-feature";
 
 export const metadata: Metadata = {
-  title: "Rooms & Accommodation | May Beach Hotel Rethymno",
+  title: "Rooms in Rethymno, Crete | May Beach Hotel",
   description:
-    "Explore the double, triple, and family rooms at May Beach Hotel in Rethymno, Crete.",
+    "Compare double, triple and family rooms at May Beach Hotel in Rethymno, Crete. Each has a private balcony, and family rooms have two bedrooms.",
 };
 
 const rooms = [
@@ -17,26 +17,26 @@ const rooms = [
     name: "Double Room",
     detail: "2 guests · 21 m²",
     description:
-      "A room for two with a private balcony overlooking the garden. Choose a double bed or two singles for your stay in Rethymno.",
+      "Take a seat on your private balcony overlooking the gardens. Inside, choose a double bed or two singles.",
     photo: doublePhoto,
-    photoAlt: "Double room with a blue bedspread and a balcony beyond the sliding doors",
+    photoAlt: "Double bed with a blue bedspread beside sliding balcony doors",
   },
   {
     name: "Triple Room",
     detail: "3 guests · 23 m²",
     description:
-      "Share a room with a private garden-view balcony. Choose one double and one single bed, or three singles.",
+      "Stay together in a room with a private balcony overlooking the gardens. Choose a double bed and a single, or three single beds.",
     photo: triplePhoto,
-    photoAlt: "Triple room with blue bedding and open doors to the balcony",
+    photoAlt: "Beds with turquoise bedding and open doors to the balcony",
     photoOnRight: true,
   },
   {
     name: "Family Room",
     detail: "4 guests · 28 m²",
     description:
-      "Two separate bedrooms give the whole family space. The private balcony looks out over the gardens or pool, depending on the room.",
+      "Two separate bedrooms give everyone room to unwind. Depending on the room you book, your private balcony looks out over the gardens or the pool.",
     photo: familyPhoto,
-    photoAlt: "One of the family room bedrooms with a double bed and a tropical mural",
+    photoAlt: "Double bed beneath a tropical mural in one of the family room bedrooms",
   },
 ];
 
@@ -60,12 +60,12 @@ export default function RoomsPage() {
 
       <section className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-28">
         <h2 className="text-3xl leading-tight font-extralight text-balance sm:text-5xl">
-          A room for every kind of stay
+          A stay among the palms
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#6e5e50] sm:text-lg">
-          Stay among the gardens of May Beach Hotel in Rethymno, Crete. Choose a
-          double or triple room for a getaway together, or a family room with two
-          separate bedrooms.
+          At May Beach Hotel in Rethymno, Crete, every room has a private balcony
+          and the sandy beach is nearby. Choose a double or triple room, or settle
+          into a family room with two separate bedrooms.
         </p>
         <div className="mx-auto mt-8 h-px w-14 bg-[#c4a87c]" aria-hidden="true" />
       </section>

@@ -53,7 +53,7 @@ export function RoomFeature({
           size="lg"
           className="mt-6 rounded-none border-[#80603b] bg-transparent text-xs tracking-widest text-[#2c2420] uppercase hover:bg-[#2c2420] hover:text-white"
         >
-          <a href={bookingUrl}>Check availability</a>
+          <a href={bookingUrl}>Check dates</a>
         </Button>
       </div>
     </article>
