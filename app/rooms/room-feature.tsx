@@ -16,9 +16,10 @@ type RoomFeatureProps = {
   photoOnRight?: boolean;
 };
 
-const revealMotion = "motion-safe:animate-in fade-in slide-in-from-bottom-6 ease-in-out";
-const reveal = `${revealMotion} duration-[1600ms]`;
-const descriptionReveal = `${revealMotion} duration-[2200ms]`;
+const revealMotion = "motion-safe:animate-in fade-in ease-in-out";
+const photoReveal = `${revealMotion} slide-in-from-bottom-6 duration-[1600ms]`;
+const titleReveal = `${revealMotion} slide-in-from-bottom-12 duration-[1600ms]`;
+const descriptionReveal = `${revealMotion} slide-in-from-bottom-12 duration-[2200ms]`;
 const revealOptions = { rootMargin: "0px 0px -64px", threshold: 0, triggerOnce: true };
 
 function subscribeToViewportHeight(onChange: () => void) {
@@ -60,7 +61,7 @@ export function RoomFeature({
     <article ref={roomRef} className="relative grid items-center gap-y-6 overflow-clip md:grid-cols-2">
       <span ref={photoTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <div className={photoOnRight ? "md:order-last" : undefined}>
-        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView ? reveal : pendingReveal}`}>
+        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView ? photoReveal : pendingReveal}`}>
           <Image
             src={photo}
             alt={photoAlt}
@@ -71,7 +72,7 @@ export function RoomFeature({
         </div>
       </div>
       <div className="mx-auto w-full max-w-md py-2 md:w-5/6 md:py-6">
-        <h2 ref={titleRef} className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingReveal}`}>{name}</h2>
+        <h2 ref={titleRef} className={`text-3xl font-extralight lg:text-5xl ${titleInView ? titleReveal : pendingReveal}`}>{name}</h2>
         <div ref={descriptionRef} className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? descriptionReveal : pendingReveal}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
