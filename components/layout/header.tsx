@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
@@ -143,8 +144,10 @@ function HeaderBar({
 }
 
 export function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const solid = pathname !== "/" || scrolled;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
@@ -159,9 +162,9 @@ export function Header() {
   return (
     <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300 ${scrolled ? "border-gray-100 bg-white/95 text-[#2c2420] backdrop-blur-sm" : "border-transparent bg-transparent text-white"}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300 ${solid ? "border-gray-100 bg-white/95 text-[#2c2420] backdrop-blur-sm" : "border-transparent bg-transparent text-white"}`}
       >
-        <HeaderBar solid={scrolled} />
+        <HeaderBar solid={solid} />
       </header>
 
       <DialogPortal>
