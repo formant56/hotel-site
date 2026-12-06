@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 const rooms = [
   {
     name: "Double Room",
+    bookingCode: "DBL",
     detail: "2 guests · 21 m²",
     description:
       "Take a seat on your private balcony overlooking the gardens. Inside, choose a double bed or two singles.",
@@ -23,6 +24,7 @@ const rooms = [
   },
   {
     name: "Triple Room",
+    bookingCode: "TRIPLE",
     detail: "3 guests · 23 m²",
     description:
       "Stay together in a room with a private balcony overlooking the gardens. Choose a double bed and a single, or three single beds.",
@@ -32,6 +34,7 @@ const rooms = [
   },
   {
     name: "Family Room",
+    bookingCode: "FAMILY",
     detail: "4 guests · 28 m²",
     description:
       "Two separate bedrooms give everyone room to unwind. Depending on the room you book, your private balcony looks out over the gardens or the pool.",

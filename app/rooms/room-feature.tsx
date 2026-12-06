@@ -7,6 +7,7 @@ import { bookingUrl } from "@/lib/booking";
 
 type RoomFeatureProps = {
   name: string;
+  bookingCode: string;
   detail: string;
   description: string;
   photo: StaticImageData;
@@ -16,6 +17,7 @@ type RoomFeatureProps = {
 
 export function RoomFeature({
   name,
+  bookingCode,
   detail,
   description,
   photo,
@@ -27,6 +29,8 @@ export function RoomFeature({
     triggerOnce: true,
   });
   const slideDirection = photoOnRight ? "slide-in-from-right-8" : "slide-in-from-left-8";
+  const roomBookingUrl = new URL(bookingUrl);
+  roomBookingUrl.searchParams.set("room", bookingCode);
 
   return (
     <article className="grid items-center gap-y-6 overflow-clip md:grid-cols-2">
@@ -53,7 +57,7 @@ export function RoomFeature({
           size="lg"
           className="mt-6 rounded-none border-[#80603b] bg-transparent text-xs tracking-widest text-[#2c2420] uppercase hover:bg-[#2c2420] hover:text-white"
         >
-          <a href={bookingUrl}>Check dates</a>
+          <a href={roomBookingUrl.href}>Check dates</a>
         </Button>
       </div>
     </article>
