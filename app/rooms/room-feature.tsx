@@ -15,6 +15,8 @@ type RoomFeatureProps = {
   photoOnRight?: boolean;
 };
 
+const reveal = "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-1000 ease-out";
+
 export function RoomFeature({
   name,
   bookingCode,
@@ -24,24 +26,26 @@ export function RoomFeature({
   photoAlt,
   photoOnRight = false,
 }: RoomFeatureProps) {
-  const { ref: photoRef, isInView: photoInView } = useInView<HTMLDivElement>({
+  const { ref: roomRef, isInView: photoInView } = useInView<HTMLElement>({
     threshold: 0,
     triggerOnce: true,
   });
-  const { ref: textRef, isInView: textInView } = useInView<HTMLDivElement>({
+  const { ref: titleTriggerRef, isInView: titleInView } = useInView<HTMLSpanElement>({
     threshold: 0,
     triggerOnce: true,
   });
-  const textReveal = textInView
-    ? "motion-safe:animate-in fade-in slide-in-from-bottom-4 duration-1000 ease-out fill-mode-backwards"
-    : "";
+  const { ref: descriptionTriggerRef, isInView: descriptionInView } = useInView<HTMLSpanElement>({
+    threshold: 0,
+    triggerOnce: true,
+  });
+  const pendingText = photoInView ? "motion-safe:opacity-0" : "";
   const roomBookingUrl = new URL(bookingUrl);
   roomBookingUrl.searchParams.set("room", bookingCode);
 
   return (
-    <article className="grid items-center gap-y-6 overflow-clip md:grid-cols-2">
-      <div ref={photoRef} className={photoOnRight ? "md:order-last" : undefined}>
-        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView || textInView ? "motion-safe:animate-in fade-in slide-in-from-bottom-6 duration-1500 ease-out" : ""}`}>
+    <article ref={roomRef} className="relative grid items-center gap-y-6 overflow-clip md:grid-cols-2">
+      <div className={photoOnRight ? "md:order-last" : undefined}>
+        <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] ${photoInView ? reveal : ""}`}>
           <Image
             src={photo}
             alt={photoAlt}
@@ -51,9 +55,12 @@ export function RoomFeature({
           />
         </div>
       </div>
-      <div ref={textRef} className="mx-auto w-full max-w-md py-2 md:w-5/6 md:py-6">
-        <h2 className={`text-3xl font-extralight delay-500 lg:text-5xl ${textReveal}`}>{name}</h2>
-        <div className={`mt-3 delay-[950ms] motion-safe:focus-within:animate-none ${textReveal}`}>
+      <div className="relative mx-auto w-full max-w-md py-2 md:static md:w-5/6 md:py-6">
+        {/* The markers start 128px and 192px into the desktop row. On mobile they follow the stacked photo. */}
+        <span ref={titleTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-0 md:top-[128px]" />
+        <span ref={descriptionTriggerRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[64px] md:top-[192px]" />
+        <h2 className={`text-3xl font-extralight lg:text-5xl ${titleInView ? reveal : pendingText}`}>{name}</h2>
+        <div className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? reveal : pendingText}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
           <Button
