@@ -46,8 +46,8 @@ function LanguagePicker() {
       </DialogTrigger>
       <DialogPortal>
         <div aria-hidden="true" className="pointer-events-auto fixed inset-0 z-[70] bg-[#2c2420]/35" />
-        <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-[71] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-[#ded3c6] bg-[#f5f0eb] p-6 text-[#2c2420] shadow-xl outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out sm:p-9">
-          <DialogTitle className="pr-12 text-2xl font-light sm:text-3xl">
+        <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-[71] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-[#ded3c6] bg-[#f5f0eb] p-6 text-center text-[#2c2420] shadow-xl outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out sm:p-9">
+          <DialogTitle className="text-2xl font-light sm:text-3xl">
             Select a language
           </DialogTitle>
           <ul className="mt-5 divide-y divide-[#ded3c6] border-y border-[#ded3c6] text-lg sm:mt-6 sm:text-xl">
@@ -63,7 +63,7 @@ function LanguagePicker() {
             <button
               type="button"
               aria-label="Close language selection"
-              className="absolute top-3 right-3 grid size-11 place-items-center hover:bg-[#e8dfd3] sm:top-5 sm:right-5"
+              className="mx-auto mt-3 grid size-11 place-items-center hover:bg-[#e8dfd3]"
             >
               <X aria-hidden="true" className="size-6" strokeWidth={1.5} />
             </button>
