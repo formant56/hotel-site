@@ -25,7 +25,7 @@ const goldBookingColors =
 
 const navigation = [
   { name: "About", href: "/#about" },
-  { name: "Rooms", href: "/#rooms" },
+  { name: "Rooms", href: "/rooms" },
   { name: "Amenities", href: "/#amenities" },
   { name: "Gallery", href: "/#gallery" },
   { name: "Location", href: "/#location" },
