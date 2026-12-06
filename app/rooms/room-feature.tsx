@@ -29,19 +29,19 @@ export function RoomFeature({
   const slideDirection = photoOnRight ? "slide-in-from-right-8" : "slide-in-from-left-8";
 
   return (
-    <article className="grid items-center gap-6 overflow-clip md:grid-cols-2 md:gap-10 lg:gap-16">
+    <article className="grid items-center gap-y-6 overflow-clip md:grid-cols-2">
       <div ref={ref} className={photoOnRight ? "md:order-last" : undefined}>
         <div className={`relative aspect-[3/2] overflow-clip bg-[#e8dfd3] duration-1000 ${isInView ? `motion-safe:animate-in fade-in ${slideDirection}` : ""}`}>
           <Image
             src={photo}
             alt={photoAlt}
             fill
-            sizes="(min-width: 1280px) 568px, (min-width: 768px) 50vw, calc(100vw - 3rem)"
+            sizes="(min-width: 48rem) 50vw, calc(100vw - 3rem)"
             className="object-cover"
           />
         </div>
       </div>
-      <div className="mx-auto w-full max-w-md py-2 md:py-6">
+      <div className="mx-auto w-full max-w-md py-2 md:w-5/6 md:py-6">
         <h2 className="text-3xl font-extralight lg:text-5xl">{name}</h2>
         <p className="mt-3 text-xs font-medium tracking-wide text-[#6e5e50]">
           {detail}

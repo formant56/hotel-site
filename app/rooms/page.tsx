@@ -70,7 +70,7 @@ export default function RoomsPage() {
         <div className="mx-auto mt-8 h-px w-14 bg-[#c4a87c]" aria-hidden="true" />
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 pb-20 md:gap-24 md:px-10 lg:gap-28 lg:pb-28">
+      <div className="grid gap-16 px-6 pb-20 md:gap-24 md:px-0 lg:gap-28 lg:pb-28">
         {rooms.map((room) => <RoomFeature key={room.name} {...room} />)}
       </div>
     </div>
