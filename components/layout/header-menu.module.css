@@ -53,3 +53,37 @@
     }
   }
 }
+
+@media (max-height: 37rem) {
+  .menuLayout {
+    padding-block: 1rem;
+  }
+
+  .menuLink {
+    padding-block: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (max-height: 27rem) {
+  .menuLayout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .menuPhoto {
+    display: none;
+  }
+
+  .menuLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+
+  .menuLink {
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+}

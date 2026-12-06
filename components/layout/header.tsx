@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
-  DialogOverlay,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
@@ -155,18 +154,18 @@ export function Header() {
       </header>
 
       <DialogPortal>
-        <DialogOverlay className="z-[60] motion-reduce:animate-none" />
+        {/* Radix's overlay locks page scrolling. The opaque menu panel lets the page scroll behind it. */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className={`${styles.panel} fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#f5f0eb] text-[#2c2420] outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out motion-safe:duration-250`}
+          className={`${styles.panel} fixed inset-0 z-[60] flex flex-col overflow-clip bg-[#f5f0eb] text-[#2c2420] outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out motion-safe:duration-250`}
         >
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
           <div className="shrink-0 border-b border-[#ded3c6]">
             <HeaderBar solid inMenu onHome={() => setMenuOpen(false)} />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <div className="mx-auto grid min-h-full max-w-7xl content-start gap-12 px-6 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:content-center md:items-center md:px-10 lg:gap-20 lg:py-14">
-              <div className="relative hidden aspect-[5/4] overflow-hidden bg-[#e8dfd3] md:block">
+          <div className="min-h-0 flex-1">
+            <div className={`${styles.menuLayout} mx-auto grid h-full max-w-7xl grid-rows-[minmax(0,1fr)] items-start px-6 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-12 md:px-10 lg:gap-20 lg:py-14`}>
+              <div className={`${styles.menuPhoto} relative hidden aspect-[5/4] max-h-full overflow-clip bg-[#e8dfd3] md:block`}>
                 <Image
                   src={poolPhoto}
                   alt="Outdoor pool at May Beach Hotel"
@@ -176,13 +175,13 @@ export function Header() {
                 />
               </div>
               <nav aria-label="Explore May Beach Hotel">
-                <ul className="divide-y divide-[#ded3c6] border-y border-[#ded3c6]">
+                <ul className={`${styles.menuLinks} divide-y divide-[#ded3c6] border-y border-[#ded3c6]`}>
                   {navigation.map(({ name, href }) => (
                     <li key={href}>
                       <Link
                         href={href}
                         onNavigate={() => setMenuOpen(false)}
-                        className="group flex items-center justify-between gap-6 px-1 py-3.5 text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4"
+                        className={`${styles.menuLink} group flex items-center justify-between gap-6 px-1 py-3.5 text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4`}
                       >
                         {name}
                         <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#80603b] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
