@@ -11,12 +11,12 @@ export function Footer() {
     about: [
       { name: "About Us", href: "/about" },
       { name: "Location", href: "/location" },
-      { name: "Contact", href: "/contact" },
+      { name: "Contact", href: "/#contact" },
     ],
   }
 
   return (
-    <footer className="bg-gray-50 border-t border-gray-100">
+    <footer id="contact" className="scroll-mt-24 bg-gray-50 border-t border-gray-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}
@@ -28,6 +28,9 @@ export function Footer() {
               A promise of well-being. Experience luxury, tranquility, and exceptional hospitality
               in our exclusive retreat.
             </p>
+            <a href="tel:+302831055745" className="mt-4 inline-block text-sm text-gray-700 hover:underline">
+              +30 28310 55745
+            </a>
             <div className="flex space-x-4 mt-6">
               <a href="#" className="text-gray-400 hover:text-gray-600 transition-colors">
                 <Facebook className="h-5 w-5" />
