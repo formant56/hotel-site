@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 const rooms = [
   {
     name: "Double Room",
+    roomHref: "/rooms/double-room",
     bookingCode: "DBL",
     detail: "2 guests · 21 m²",
     description:
@@ -24,6 +25,7 @@ const rooms = [
   },
   {
     name: "Triple Room",
+    roomHref: "/rooms/triple-room",
     bookingCode: "TRIPLE",
     detail: "3 guests · 23 m²",
     description:
@@ -34,6 +36,7 @@ const rooms = [
   },
   {
     name: "Family Room",
+    roomHref: "/rooms/family-room",
     bookingCode: "FAMILY",
     detail: "4 guests · 28 m²",
     description:

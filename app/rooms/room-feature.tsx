@@ -1,13 +1,15 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { useInView } from "@/hooks/use-in-view";
-import { bookingUrl } from "@/lib/booking";
+import { getRoomBookingUrl } from "@/lib/booking";
 
 type RoomFeatureProps = {
   name: string;
+  roomHref: string;
   bookingCode: string;
   detail: string;
   description: string;
@@ -32,6 +34,7 @@ const getServerViewportHeight = () => 720;
 
 export function RoomFeature({
   name,
+  roomHref,
   bookingCode,
   detail,
   description,
@@ -54,8 +57,6 @@ export function RoomFeature({
     rootMargin: `0px 0px -${Math.round(viewportHeight * 0.44)}px`,
   });
   const pendingReveal = roomApproaching ? "motion-safe:opacity-0" : "";
-  const roomBookingUrl = new URL(bookingUrl);
-  roomBookingUrl.searchParams.set("room", bookingCode);
 
   return (
     <article ref={roomRef} className="relative grid items-center gap-y-6 overflow-clip md:grid-cols-2">
@@ -76,14 +77,26 @@ export function RoomFeature({
         <div ref={descriptionRef} className={`mt-3 motion-safe:focus-within:animate-none motion-safe:focus-within:opacity-100 ${descriptionInView ? descriptionReveal : pendingReveal}`}>
           <p className="text-xs font-medium tracking-wide text-[#6e5e50]">{detail}</p>
           <p className="mt-4 leading-relaxed text-[#6e5e50]">{description}</p>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="mt-6 rounded-none border-[#80603b] bg-transparent text-xs tracking-widest text-[#2c2420] uppercase hover:bg-[#2c2420] hover:text-white"
-          >
-            <a href={roomBookingUrl.href}>Check dates</a>
-          </Button>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-none border-[#80603b] bg-transparent text-xs tracking-widest text-[#2c2420] uppercase hover:bg-[#2c2420] hover:text-white"
+            >
+              <a href={getRoomBookingUrl(bookingCode)}>Check dates</a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-none border-[#80603b] bg-[#f5f0eb] text-xs tracking-widest text-[#2c2420] uppercase hover:bg-[#2c2420] hover:text-white"
+            >
+              <Link href={roomHref} aria-label={`View room details for the ${name}`}>
+                View room
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </article>
