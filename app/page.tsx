@@ -13,12 +13,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HeroBookingBar } from "@/components/landing/hero-booking-bar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { bookingUrl } from "@/lib/booking";
 import { useEffect, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Star,
   Leaf,
@@ -75,7 +75,7 @@ export default function Home() {
   return (
     <div className="flex flex-col -mt-20">
       {/* ═══ HERO — Full viewport with dark overlay, adapted from V1 cinematic style ═══ */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative grid min-h-svh grid-rows-[1fr_auto] items-center overflow-hidden">
         {heroImages.map((img, i) => (
           <div
             key={img}
@@ -97,7 +97,7 @@ export default function Home() {
         ))}
         <div className="absolute inset-0 bg-black/10 " />
 
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-24 pb-8 text-center">
           {/* Thin horizontal rule as a luxury design accent */}
           <div className="w-16 h-px bg-white/40 mx-auto mb-8" />
           <p className="text-xs md:text-sm tracking-[0.4em] uppercase text-white/60 mb-6">
@@ -109,20 +109,10 @@ export default function Home() {
               &amp; Splendor
             </span>
           </h1>
-          <div className="w-16 h-px bg-white/40 mx-auto mt-8 mb-10" />
-          <Button
-            asChild
-            size="lg"
-            className="bg-transparent border border-white/30 text-white hover:bg-white hover:text-gray-900 transition-all duration-500 px-10 tracking-widest text-xs uppercase"
-          >
-            <a href={bookingUrl}>Reserve Your Stay</a>
-          </Button>
+          <div className="w-16 h-px bg-white/40 mx-auto mt-8" />
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <ArrowDown className="h-5 w-5 text-[#f5f0eb]/40" />
-        </div>
+        <HeroBookingBar />
       </section>
 
       {/* ═══ PHILOSOPHY — Centered text on warm background ═══ */}
@@ -256,7 +246,7 @@ export default function Home() {
       </section>
 
       {/* ═══ AMENITIES — Split: image left, list right ═══ */}
-      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[80vh]">
+      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[80vh] overflow-hidden">
         {/* Left: atmospheric image */}
         <div
           ref={amenitiesImageRef}
