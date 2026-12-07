@@ -5,6 +5,7 @@ import doublePhoto from "@/public/images/rooms/standard-double.webp";
 import triplePhoto from "@/public/images/rooms/standard-triple.webp";
 import familyPhoto from "@/public/images/rooms/family.webp";
 import { RoomFeature } from "./room-feature";
+import { RoomIntroduction } from "./room-introduction";
 
 export const metadata: Metadata = {
   title: "Rooms in Rethymno, Crete | May Beach Hotel",
@@ -64,17 +65,7 @@ export default function RoomsPage() {
         </h1>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-28">
-        <h2 className="text-3xl leading-tight font-extralight text-balance sm:text-5xl">
-          From the beach to your balcony
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#6e5e50] sm:text-lg">
-          Spend the day by the sea and come back to the palm gardens of May Beach
-          Hotel in Rethymno, Crete. Our double, triple and family rooms each have a
-          private balcony.
-        </p>
-        <div className="mx-auto mt-8 h-px w-14 bg-[#c4a87c]" aria-hidden="true" />
-      </section>
+      <RoomIntroduction />
 
       <div className="grid gap-16 px-6 pb-20 md:gap-24 md:px-0 lg:gap-28 lg:pb-28">
         {rooms.map((room) => <RoomFeature key={room.name} {...room} />)}
