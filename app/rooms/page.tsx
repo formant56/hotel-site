@@ -18,7 +18,7 @@ const rooms = [
     bookingCode: "DBL",
     detail: "2 guests · 21 m²",
     description:
-      "Take a seat on your private balcony overlooking the gardens. Inside, choose a double bed or two singles.",
+      "Linger over morning coffee on a private balcony overlooking the gardens. Inside, there’s a double bed or two singles.",
     photo: doublePhoto,
     photoAlt: "Double bed with a blue bedspread beside sliding balcony doors",
   },
@@ -27,7 +27,7 @@ const rooms = [
     bookingCode: "TRIPLE",
     detail: "3 guests · 23 m²",
     description:
-      "Stay together in a room with a private balcony overlooking the gardens. Choose a double bed and a single, or three single beds.",
+      "For a group of three, choose three single beds or a double and a single. Step out onto a private balcony overlooking the gardens.",
     photo: triplePhoto,
     photoAlt: "Beds with turquoise bedding and open doors to the balcony",
     photoOnRight: true,
@@ -37,7 +37,7 @@ const rooms = [
     bookingCode: "FAMILY",
     detail: "4 guests · 28 m²",
     description:
-      "Two separate bedrooms give everyone room to unwind. Depending on the room you book, your private balcony looks out over the gardens or the pool.",
+      "Two separate bedrooms give the family space to wind down after a day at the beach. The private balcony overlooks the gardens or the pool, depending on the room.",
     photo: familyPhoto,
     photoAlt: "Double bed beneath a tropical mural in one of the family room bedrooms",
   },
@@ -63,12 +63,12 @@ export default function RoomsPage() {
 
       <section className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-28">
         <h2 className="text-3xl leading-tight font-extralight text-balance sm:text-5xl">
-          A stay among the palms
+          From the beach to your balcony
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#6e5e50] sm:text-lg">
-          At May Beach Hotel in Rethymno, Crete, every room has a private balcony
-          and the sandy beach is nearby. Choose a double or triple room, or settle
-          into a family room with two separate bedrooms.
+          Spend the day by the sea and come back to the palm gardens of May Beach
+          Hotel in Rethymno, Crete. Our double, triple and family rooms each have a
+          private balcony.
         </p>
         <div className="mx-auto mt-8 h-px w-14 bg-[#c4a87c]" aria-hidden="true" />
       </section>
