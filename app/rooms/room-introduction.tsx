@@ -1,18 +1,18 @@
 "use client";
 
-import styles from "./room-reveal.module.css";
-import { useRoomReveal } from "./use-room-reveal";
+import { useRoomTextReveal } from "./use-room-text-reveal";
 
 export function RoomIntroduction() {
-  const { ref, isInView } = useRoomReveal<HTMLDivElement>();
+  const { containerRef, titleRef, descriptionRef, titleClassName, descriptionClassName } =
+    useRoomTextReveal<HTMLParagraphElement>();
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20 text-center sm:py-28 md:text-left lg:px-10">
-      <div ref={ref} data-revealed={isInView ? "" : undefined} className="grid items-start gap-5 md:grid-cols-2 md:gap-12 lg:gap-20">
-        <h2 className={`text-3xl leading-tight font-extralight text-balance sm:text-5xl ${styles.reveal}`}>
+    <section ref={containerRef} className="mx-auto max-w-6xl px-6 py-20 text-center sm:py-28 md:text-left lg:px-10">
+      <div className="grid items-start gap-5 md:grid-cols-2 md:gap-12 lg:gap-20">
+        <h2 ref={titleRef} className={`text-3xl leading-tight font-extralight text-balance sm:text-5xl ${titleClassName}`}>
           From the beach to your balcony
         </h2>
-        <p className={`mx-auto max-w-xl text-base leading-relaxed text-[#6e5e50] sm:text-lg md:mx-0 ${styles.reveal} ${styles.second}`}>
+        <p ref={descriptionRef} className={`mx-auto max-w-xl text-base leading-relaxed text-[#6e5e50] sm:text-lg md:mx-0 ${descriptionClassName}`}>
           Spend the day by the sea and come back to the palm gardens of May Beach
           Hotel in Rethymno, Crete. Our double, triple and family rooms each have a
           private balcony.
