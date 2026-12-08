@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import terracePhoto from "@/public/images/hero/3-1770422066866.webp";
+import roomHero from "@/public/images/rooms/hero-room.webp";
 import doublePhoto from "@/public/images/rooms/standard-double.webp";
 import triplePhoto from "@/public/images/rooms/standard-triple.webp";
 import familyPhoto from "@/public/images/rooms/family.webp";
@@ -52,14 +52,14 @@ export default function RoomsPage() {
     <div className="-mt-20 bg-white text-[#2c2420]">
       <section className="relative grid min-h-svh place-items-center overflow-hidden bg-[#2c2420] px-5">
         <Image
-          src={terracePhoto}
+          src={roomHero}
           alt=""
           fill
           preload
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/20" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#44352b]/30 via-[#44352b]/10 to-transparent" />
         <h1 className="relative max-w-6xl text-center text-4xl leading-tight font-extralight tracking-[0.13em] text-balance text-white sm:text-5xl lg:text-7xl">
           DISCOVER OUR ROOMS
         </h1>

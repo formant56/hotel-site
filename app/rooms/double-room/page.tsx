@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { getRoomBookingUrl } from "@/lib/booking";
-import hero from "@/public/images/rooms/standard-double.webp";
+import hero from "@/public/images/rooms/hero-room.webp";
 import bedroom from "@/public/images/rooms/double-room/bedroom.webp";
 import bedDetail from "@/public/images/rooms/double-room/bed-detail.webp";
 import bathroom from "@/public/images/rooms/double-room/bathroom.webp";
@@ -57,7 +57,7 @@ export default function DoubleRoomPage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/20" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#44352b]/30 via-[#44352b]/10 to-transparent" />
         <h1 className="relative max-w-6xl text-center text-4xl leading-tight font-extralight tracking-[0.13em] text-balance text-white uppercase sm:text-5xl lg:text-7xl">
           Double Room
         </h1>
