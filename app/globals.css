@@ -122,4 +122,15 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  @media (width < 64rem) {
+    html {
+      --contact-bar-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+      scroll-padding-bottom: var(--contact-bar-height);
+    }
+
+    body {
+      padding-bottom: var(--contact-bar-height);
+    }
+  }
 }

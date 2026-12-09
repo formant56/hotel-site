@@ -76,7 +76,7 @@ export default function Home() {
   return (
     <div className="flex flex-col -mt-20">
       {/* ═══ HERO — Full viewport with dark overlay, adapted from V1 cinematic style ═══ */}
-      <section id="gallery" className="relative grid min-h-svh grid-rows-[1fr_auto] items-center overflow-hidden">
+      <section id="gallery" className="relative grid min-h-[calc(100svh-var(--contact-bar-height,0px))] grid-rows-[1fr_auto] items-center overflow-hidden">
         {heroImages.map((img, i) => (
           <div
             key={img}
