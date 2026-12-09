@@ -78,7 +78,7 @@
     display: none;
   }
 
-  .legacyPreviewLink[href^="/#"] {
+  .legacyPreviewLink[data-section-preview="true"] {
     display: block;
   }
 

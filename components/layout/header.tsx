@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { amenityHighlights } from "@/lib/amenities";
 import { bookingUrl } from "@/lib/booking";
+import { diningVenues } from "@/lib/dining";
 import { roomPreviews } from "@/lib/rooms";
 import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
@@ -26,6 +27,7 @@ import styles from "./header-menu.module.css";
 
 const rooms = { name: "Rooms", href: "/rooms" };
 const amenities = { name: "Amenities", href: "/#amenities" };
+const dining = { name: "Dining", href: "/dining" };
 
 const headerNavigation = [
   {
@@ -45,6 +47,15 @@ const headerNavigation = [
       name, href: `/#${id}`, photo,
     })),
     overview: { name: "DISCOVER OUR AMENITIES", href: amenities.href },
+  },
+  {
+    ...dining,
+    panelId: "header-dining",
+    label: "Hotel dining",
+    cards: diningVenues.map(({ id, name, photo }) => ({
+      name, href: `${dining.href}#${id}`, photo,
+    })),
+    overview: { name: "DISCOVER DINING", href: dining.href },
   },
 ];
 
@@ -130,21 +141,24 @@ function HeaderBar({
 
         {!inMenu && (
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {headerNavigation.map(({ name, href, panelId }) => (
-              <Fragment key={panelId}>
-                <button
-                  type="button"
-                  popoverTarget={panelId}
-                  data-section-preview={href.startsWith("/#")}
-                  className={`${styles.previewTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
-                >
-                  {name}
-                </button>
-                <Link href={href} className={`${styles.legacyPreviewLink} xl:text-lg`}>
-                  {name}
-                </Link>
-              </Fragment>
-            ))}
+            {headerNavigation.map(({ name, href, panelId, cards }) => {
+              const hasSectionLinks = cards.some((card) => card.href.includes("#"));
+              return (
+                <Fragment key={panelId}>
+                  <button
+                    type="button"
+                    popoverTarget={panelId}
+                    data-section-preview={hasSectionLinks}
+                    className={`${styles.previewTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
+                  >
+                    {name}
+                  </button>
+                  <Link href={href} data-section-preview={hasSectionLinks} className={`${styles.legacyPreviewLink} xl:text-lg`}>
+                    {name}
+                  </Link>
+                </Fragment>
+              );
+            })}
           </nav>
         )}
 
