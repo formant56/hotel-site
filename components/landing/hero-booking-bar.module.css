@@ -1,0 +1,56 @@
+.bar {
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+.copy,
+.track {
+  text-shadow: 0 0 8px rgb(0 0 0 / 20%);
+}
+
+.control svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 90%));
+}
+
+.track {
+  animation: scroll-benefits 60s linear infinite;
+}
+
+@keyframes scroll-benefits {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.play,
+.toggle:checked + svg,
+.bar:has(.toggle:checked) .track {
+  display: none;
+}
+
+.toggle:checked ~ .play {
+  display: block;
+}
+
+.control:has(.toggle:focus-visible) {
+  outline: 2px solid #f5f0eb;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar:not(:has(.toggle:checked)) .copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .control {
+    display: none;
+  }
+}

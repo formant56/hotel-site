@@ -6,7 +6,7 @@
  *
  * @example
  * const { ref, isInView } = useInView({ threshold: 0.2 });
- * <div ref={ref} className={isInView ? 'animate-in fade-in' : 'opacity-0'}>
+ * <div ref={ref} className={isInView ? 'motion-safe:animate-in fade-in' : ''}>
  */
 "use client";
 
@@ -34,34 +34,36 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
   triggerOnce = false,
 }: UseInViewOptions = {}): UseInViewReturn<T> {
   const ref = useRef<T | null>(null);
+  const hasTriggered = useRef(false);
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver !== "function") return;
 
     // Skip if already triggered and triggerOnce is true
-    if (isInView && triggerOnce) return;
+    if (hasTriggered.current && triggerOnce) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+          hasTriggered.current = true;
           setIsInView(true);
           // Disconnect after first trigger if triggerOnce
           if (triggerOnce) {
             observer.disconnect();
           }
-        } else if (!triggerOnce) {
+        } else if (!entry.isIntersecting && !triggerOnce) {
           setIsInView(false);
         }
       },
-      { threshold, rootMargin },
+      { threshold: [0, threshold], rootMargin },
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [threshold, rootMargin, triggerOnce, isInView]);
+  }, [threshold, rootMargin, triggerOnce]);
 
   return { ref, isInView };
 }

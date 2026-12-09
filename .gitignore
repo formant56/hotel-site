@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# Private source brief
+/HotelInfo.docx
+
 # debug
 npm-debug.log*
 yarn-debug.log*
