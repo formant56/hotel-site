@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageFade } from "@/components/layout/page-fade";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen pt-20">{children}</main>
         <Footer />
+        <PageFade />
       </body>
     </html>
   );
