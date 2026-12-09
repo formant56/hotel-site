@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
@@ -22,10 +22,13 @@ import poolPhoto from "@/public/images/property/pool.webp";
 import { HeaderRooms, roomsPopoverId } from "./header-rooms";
 import styles from "./header-menu.module.css";
 
-const navigation = [
+const rooms = { name: "Rooms", href: "/rooms" };
+const amenities = { name: "Amenities", href: "/#amenities" };
+
+const menuNavigation = [
   { name: "About", href: "/#about" },
-  { name: "Rooms", href: "/rooms" },
-  { name: "Amenities", href: "/#amenities" },
+  rooms,
+  amenities,
   { name: "Gallery", href: "/#gallery" },
   { name: "Location", href: "/#location" },
   { name: "Contact", href: "/#contact" },
@@ -75,19 +78,17 @@ function LanguagePicker() {
 
 function HeaderBar({
   inMenu = false,
-  onHome,
-  menuTrigger,
+  onNavigate,
 }: {
   inMenu?: boolean;
-  onHome?: () => void;
-  menuTrigger?: Ref<HTMLButtonElement>;
+  onNavigate?: () => void;
 }) {
   const MenuToggle = inMenu ? DialogClose : DialogTrigger;
 
   return (
     <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8 xl:px-16 ">
       <div className="flex h-24 items-center justify-between gap-2">
-        <Link href="/" aria-label="May Beach Hotel" className="grid shrink-0 translate-y-1" onNavigate={onHome}>
+        <Link href="/" aria-label="May Beach Hotel" className="grid shrink-0 translate-y-1" onNavigate={onNavigate}>
           <Image
             src={hotelLogo}
             alt=""
@@ -106,28 +107,23 @@ function HeaderBar({
 
         {!inMenu && (
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {navigation.map(({ name, href }) =>
-              href === "/rooms" ? (
-                <Fragment key={href}>
-                  <button
-                    type="button"
-                    popoverTarget={roomsPopoverId}
-                    className={`${styles.roomsTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
-                  >
-                    {name}
-                  </button>
-                  <Link href={href} className={`${styles.legacyRoomsLink} xl:text-lg`}>{name}</Link>
-                </Fragment>
-              ) : (
-                <Link key={href} href={href} className="transition-opacity hover:opacity-70 xl:text-lg">
-                  {name}
-                </Link>
-              ),
-            )}
+            <button
+              type="button"
+              popoverTarget={roomsPopoverId}
+              className={`${styles.roomsTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
+            >
+              {rooms.name}
+            </button>
+            <Link href={rooms.href} className={`${styles.legacyRoomsLink} xl:text-lg`}>
+              {rooms.name}
+            </Link>
+            <Link href={amenities.href} onNavigate={onNavigate} className="transition-opacity hover:opacity-70 xl:text-lg">
+              {amenities.name}
+            </Link>
           </nav>
         )}
 
-        {!inMenu && <Link href="/rooms" className={styles.roomsFallback}>Rooms</Link>}
+        {!inMenu && <Link href={rooms.href} className={styles.roomsFallback}>{rooms.name}</Link>}
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
           {!inMenu && <div className={styles.requiresScript}><LanguagePicker /></div>}
@@ -139,7 +135,6 @@ function HeaderBar({
           </Button>
           <MenuToggle asChild>
             <button
-              ref={menuTrigger}
               type="button"
               aria-label={inMenu ? "Close menu" : "Open menu"}
               className={`${styles.toggle} ${styles.requiresScript} grid size-11 shrink-0 place-items-center hover:opacity-70 sm:size-12`}
@@ -159,9 +154,8 @@ function HeaderBar({
 
 export function Header() {
   const pathname = usePathname();
-  const [menuState, setMenuState] = useState<"closed" | "open" | "opening-rooms">("closed");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const menuTrigger = useRef<HTMLButtonElement>(null);
   const roomsPanel = useRef<HTMLElement>(null);
   const solid = pathname !== "/" || scrolled;
 
@@ -184,12 +178,12 @@ export function Header() {
   }, []);
 
   return (
-    <Dialog open={menuState === "open"} onOpenChange={(open) => setMenuState(open ? "open" : "closed")}>
+    <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
       <header
         data-solid={solid}
         className={`${styles.header} fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300`}
       >
-        <HeaderBar menuTrigger={menuTrigger} onHome={closeRooms} />
+        <HeaderBar onNavigate={closeRooms} />
         <HeaderRooms ref={roomsPanel} onNavigate={closeRooms} />
       </header>
 
@@ -197,20 +191,11 @@ export function Header() {
         {/* Radix's overlay locks page scrolling. The opaque menu panel lets the page scroll behind it. */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          data-opening-rooms={menuState === "opening-rooms"}
-          onCloseAutoFocus={(event) => {
-            if (menuState !== "opening-rooms") return;
-            event.preventDefault();
-            menuTrigger.current?.focus();
-            roomsPanel.current?.showPopover();
-            roomsPanel.current?.querySelector("a")?.focus();
-            setMenuState("closed");
-          }}
           className={`${styles.panel} fixed inset-0 z-[60] flex flex-col overflow-clip bg-[#f5f0eb] text-[#2c2420] outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out motion-safe:duration-250`}
         >
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
           <div className="shrink-0 border-b border-[#ded3c6]">
-            <HeaderBar inMenu onHome={() => setMenuState("closed")} />
+            <HeaderBar inMenu onNavigate={() => setMenuOpen(false)} />
           </div>
           <div className="min-h-0 flex-1">
             <div className={`${styles.menuLayout} mx-auto grid h-full max-w-7xl grid-rows-[minmax(0,1fr)] items-start px-6 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-12 md:px-10 lg:gap-20 lg:py-14`}>
@@ -225,34 +210,20 @@ export function Header() {
               </div>
               <nav aria-label="Explore May Beach Hotel">
                 <ul className={`${styles.menuLinks} divide-y divide-[#ded3c6] border-y border-[#ded3c6]`}>
-                  {navigation.map(({ name, href }) => {
-                    const className = `${styles.menuLink} group flex w-full items-center justify-between gap-6 px-1 py-3.5 text-start text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4`;
-                    const iconClassName = "size-4 shrink-0 text-[#80603b]";
-                    return (
-                      <li key={href}>
-                        {href === "/rooms" && (
-                          <button
-                            type="button"
-                            aria-controls={roomsPopoverId}
-                            onClick={() => setMenuState("opening-rooms")}
-                            className={`${className} ${styles.menuRoomsTrigger}`}
-                          >
-                            {name}
-                          </button>
+                  {menuNavigation.map(({ name, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        onNavigate={() => setMenuOpen(false)}
+                        className={`${styles.menuLink} group flex items-center justify-between gap-6 px-1 py-3.5 text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4`}
+                      >
+                        {name}
+                        {href !== rooms.href && (
+                          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#80603b] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                         )}
-                        <Link
-                          href={href}
-                          onNavigate={() => setMenuState("closed")}
-                          className={href === "/rooms" ? `${className} ${styles.menuRoomsLink}` : className}
-                        >
-                          {name}
-                          {href !== "/rooms" && (
-                            <ArrowUpRight aria-hidden="true" className={`${iconClassName} motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5`} />
-                          )}
-                        </Link>
-                      </li>
-                    );
-                  })}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </nav>
             </div>
