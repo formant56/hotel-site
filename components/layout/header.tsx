@@ -235,7 +235,7 @@ export function Header() {
                             type="button"
                             aria-controls={roomsPopoverId}
                             onClick={() => setMenuState("opening-rooms")}
-                            className={`${className} ${styles.roomsTrigger}`}
+                            className={`${className} ${styles.menuRoomsTrigger}`}
                           >
                             {name}
                           </button>
@@ -243,7 +243,7 @@ export function Header() {
                         <Link
                           href={href}
                           onNavigate={() => setMenuState("closed")}
-                          className={href === "/rooms" ? `${className} ${styles.legacyRoomsLink}` : className}
+                          className={href === "/rooms" ? `${className} ${styles.menuRoomsLink}` : className}
                         >
                           {name}
                           {href !== "/rooms" && (

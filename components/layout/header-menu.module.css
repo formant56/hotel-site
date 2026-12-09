@@ -59,7 +59,8 @@
 }
 
 .roomsFallback,
-.legacyRoomsLink {
+.legacyRoomsLink,
+.menuRoomsTrigger {
   display: none;
 }
 
@@ -70,6 +71,18 @@
 
   .legacyRoomsLink {
     display: flex;
+  }
+}
+
+@supports selector(:popover-open) {
+  @media (width >= 64rem) {
+    .menuRoomsTrigger {
+      display: flex;
+    }
+
+    .menuRoomsLink {
+      display: none;
+    }
   }
 }
 
