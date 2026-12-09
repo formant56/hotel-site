@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { roomPreviews } from "@/lib/rooms";
+import roomHero from "@/public/images/rooms/hero-room.webp";
+import { RoomFeature } from "./room-feature";
+import { RoomIntroduction } from "./room-introduction";
+
+export const metadata: Metadata = {
+  title: "Rooms in Rethymno, Crete | May Beach Hotel",
+  description:
+    "Compare double, triple and family rooms at May Beach Hotel in Rethymno, Crete. Each has a private balcony, and family rooms have two bedrooms.",
+};
+
+const rooms = [
+  {
+    ...roomPreviews.double,
+    bookingCode: "DBL",
+    detail: "2 guests · 21 m²",
+    description:
+      "Linger over morning coffee on a private balcony overlooking the gardens. Inside, there’s a double bed or two singles.",
+    photoAlt: "Double bed with a blue bedspread beside sliding balcony doors",
+  },
+  {
+    ...roomPreviews.triple,
+    bookingCode: "TRIPLE",
+    detail: "3 guests · 23 m²",
+    description:
+      "For a group of three, choose three single beds or a double and a single. Step out onto a private balcony overlooking the gardens.",
+    photoAlt: "Beds with turquoise bedding and open doors to the balcony",
+    photoOnRight: true,
+  },
+  {
+    ...roomPreviews.family,
+    bookingCode: "FAMILY",
+    detail: "4 guests · 28 m²",
+    description:
+      "Two separate bedrooms give the family space to wind down after a day at the beach. The private balcony overlooks the gardens or the pool, depending on the room.",
+    photoAlt: "Double bed beneath a tropical mural in one of the family room bedrooms",
+  },
+];
+
+export default function RoomsPage() {
+  return (
+    <div className="-mt-20 bg-white text-[#2c2420]">
+      <section className="relative grid min-h-svh place-items-center overflow-hidden bg-[#2c2420] px-5">
+        <Image
+          src={roomHero}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-[#44352b]/30 via-[#44352b]/10 to-transparent" />
+        <h1 className="relative max-w-6xl text-center text-4xl leading-tight font-extralight tracking-[0.13em] text-balance text-white sm:text-5xl lg:text-7xl">
+          DISCOVER OUR ROOMS
+        </h1>
+      </section>
+
+      <RoomIntroduction />
+
+      <div className="grid gap-16 px-6 pb-20 md:gap-24 md:px-0 lg:gap-28 lg:pb-28">
+        {rooms.map((room) => <RoomFeature key={room.name} {...room} />)}
+      </div>
+    </div>
+  );
+}
