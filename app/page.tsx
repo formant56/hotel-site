@@ -16,18 +16,24 @@ import Link from "next/link";
 import { HeroBookingBar } from "@/components/landing/hero-booking-bar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { amenityHighlights } from "@/lib/amenities";
 import { bookingUrl } from "@/lib/booking";
 import poolPhoto from "@/public/images/property/pool.webp";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Star,
-  Leaf,
-  Wine,
-  Sun,
+  TreePalm,
+  Utensils,
   Waves,
 } from "lucide-react";
 import { useInView } from "@/hooks/use-in-view";
+
+const amenityIcons = {
+  "outdoor-pool": Waves,
+  "pool-bar": Utensils,
+  "palm-gardens": TreePalm,
+};
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
@@ -293,58 +299,33 @@ export default function Home() {
             </h2>
 
             <div className="space-y-8">
-              {[
-                {
-                  icon: Waves,
-                  title: "Infinity Pool",
-                  desc: "Heated year-round with panoramic views",
-                },
-                {
-                  icon: Leaf,
-                  title: "Botanical Spa",
-                  desc: "Treatments using local botanicals",
-                },
-                {
-                  icon: Wine,
-                  title: "Wine Cellar",
-                  desc: "Curated selection of regional vintages",
-                },
-                {
-                  icon: Sun,
-                  title: "Sunrise Yoga",
-                  desc: "Daily sessions on the terrace",
-                },
-              ].map((amenity) => (
-                <div
-                  key={amenity.title}
-                  className="flex items-start gap-5 group"
-                >
-                  <amenity.icon
-                    className="h-5 w-5 text-[#c4a87c] mt-0.5 flex-shrink-0"
-                    strokeWidth={1.5}
-                  />
-                  <div>
-                    <h3 className="text-base font-light text-[#2c2420] mb-1">
-                      {amenity.title}
-                    </h3>
-                    <p className="text-sm font-light text-[#8a7968]">
-                      {amenity.desc}
-                    </p>
+              {amenityHighlights.map(({ id, name, description }) => {
+                const Icon = amenityIcons[id];
+                return (
+                  <div id={id} key={id} className="flex scroll-mt-28 items-start gap-5">
+                    <Icon
+                      aria-hidden="true"
+                      className="mt-0.5 size-5 shrink-0 text-[#c4a87c]"
+                      strokeWidth={1.5}
+                    />
+                    <div>
+                      <h3 className="mb-1 text-base font-light text-[#2c2420]">{name}</h3>
+                      <p className="text-sm font-light text-[#6e5e50]">{description}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-12">
-              <Link href="/amenities">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-[#2c2420] text-[#2c2420] hover:bg-[#2c2420] hover:text-[#f5f0eb] transition-all duration-500 px-8 tracking-widest text-xs uppercase"
-                >
-                  Discover More
-                </Button>
-              </Link>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-[#2c2420] text-[#2c2420] hover:bg-[#2c2420] hover:text-[#f5f0eb] transition-all duration-500 px-8 tracking-widest text-xs uppercase"
+              >
+                <a href="https://mayhotel.reserve-online.net/about">See All Facilities</a>
+              </Button>
             </div>
           </div>
         </div>

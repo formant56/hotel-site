@@ -11,7 +11,7 @@
   backdrop-filter: blur(8px);
 }
 
-.header:has(.roomsPanel:popover-open) {
+.header:has(.previewPanel:popover-open) {
   border-color: #f3f4f6;
   background-color: white;
   color: #2c2420;
@@ -19,12 +19,12 @@
   transition: none;
 }
 
-.header:has(.roomsPanel:popover-open) :is(.lightLogo, .goldLogo, .booking) {
+.header:has(.previewPanel:popover-open) :is(.lightLogo, .goldLogo, .booking) {
   transition: none;
 }
 
 .header[data-solid="true"],
-.header:has(.roomsPanel:popover-open),
+.header:has(.previewPanel:popover-open),
 .panel {
   --light-logo-opacity: 0;
   --gold-logo-opacity: 1;
@@ -55,16 +55,16 @@
 }
 
 .roomsFallback,
-.legacyRoomsLink {
+.legacyPreviewLink {
   display: none;
 }
 
 @supports not selector(:popover-open) {
-  .roomsTrigger {
+  .previewTrigger {
     display: none;
   }
 
-  .legacyRoomsLink {
+  .legacyPreviewLink {
     display: flex;
   }
 }
@@ -72,6 +72,14 @@
 @media (scripting: none) {
   .requiresScript {
     display: none;
+  }
+
+  .previewTrigger[data-section-preview="true"] {
+    display: none;
+  }
+
+  .legacyPreviewLink[href^="/#"] {
+    display: block;
   }
 
   @media (width < 64rem) {
@@ -83,7 +91,7 @@
   }
 }
 
-.roomsPanel {
+.previewPanel {
   display: none;
   position: fixed;
   inset: calc(6rem + 1px) 0 auto;
@@ -98,11 +106,11 @@
   box-shadow: 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
 }
 
-.roomsPanel:popover-open {
+.previewPanel:popover-open {
   display: block;
 }
 
-.roomCard {
+.previewCard {
   position: relative;
   display: block;
   height: clamp(4rem, calc((50dvh - 5.5rem) / 3), 9rem);
@@ -110,29 +118,29 @@
   background-color: #ded3c6;
 }
 
-.roomImage {
+.previewImage {
   object-fit: cover;
 }
 
-.roomCard::before,
-.roomCard::after {
+.previewCard::before,
+.previewCard::after {
   position: absolute;
   inset: 0;
   content: "";
 }
 
-.roomCard::before {
+.previewCard::before {
   z-index: 2;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
 }
 
-.roomCard::after {
+.previewCard::after {
   background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.2) 85%);
   opacity: 0;
 }
 
-.roomLabel {
+.previewLabel {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -145,44 +153,44 @@
   opacity: 0;
 }
 
-.roomCard:focus-visible::before {
+.previewCard:focus-visible::before {
   outline: 2px solid #c4a87c;
   outline-offset: -2px;
 }
 
-.roomCard:focus-visible::after,
-.roomCard:focus-visible .roomLabel {
+.previewCard:focus-visible::after,
+.previewCard:focus-visible .previewLabel {
   opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .roomCard:hover::before {
+  .previewCard:hover::before {
     outline: 2px solid #c4a87c;
     outline-offset: -2px;
   }
 
-  .roomCard:hover::after,
-  .roomCard:hover .roomLabel {
+  .previewCard:hover::after,
+  .previewCard:hover .previewLabel {
     opacity: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .roomImage {
+    .previewImage {
       transition: transform 230ms ease;
     }
 
-    .roomCard:hover .roomImage {
+    .previewCard:hover .previewImage {
       transform: scale(1.05);
     }
   }
 }
 
 @media (width >= 64rem) {
-  .roomCard {
+  .previewCard {
     height: clamp(7.5rem, calc(50dvh - 6rem), 20rem);
   }
 
-  .roomLabel {
+  .previewLabel {
     font-size: 1.5rem;
   }
 }

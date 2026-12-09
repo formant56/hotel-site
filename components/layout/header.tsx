@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
@@ -15,15 +15,38 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { amenityHighlights } from "@/lib/amenities";
 import { bookingUrl } from "@/lib/booking";
+import { roomPreviews } from "@/lib/rooms";
 import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
 import poolPhoto from "@/public/images/property/pool.webp";
-import { HeaderRooms, roomsPopoverId } from "./header-rooms";
+import { HeaderPreviewPanel } from "./header-preview-panel";
 import styles from "./header-menu.module.css";
 
 const rooms = { name: "Rooms", href: "/rooms" };
 const amenities = { name: "Amenities", href: "/#amenities" };
+
+const headerNavigation = [
+  {
+    ...rooms,
+    panelId: "header-rooms",
+    label: "Room types",
+    cards: Object.values(roomPreviews).map(({ name, roomHref, photo }) => ({
+      name, href: roomHref, photo,
+    })),
+    overview: { name: "DISCOVER OUR ROOMS", href: rooms.href },
+  },
+  {
+    ...amenities,
+    panelId: "header-amenities",
+    label: "Hotel amenities",
+    cards: amenityHighlights.map(({ id, name, photo }) => ({
+      name, href: `/#${id}`, photo,
+    })),
+    overview: { name: "DISCOVER OUR AMENITIES", href: amenities.href },
+  },
+];
 
 const menuNavigation = [
   { name: "About", href: "/#about" },
@@ -107,19 +130,21 @@ function HeaderBar({
 
         {!inMenu && (
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            <button
-              type="button"
-              popoverTarget={roomsPopoverId}
-              className={`${styles.roomsTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
-            >
-              {rooms.name}
-            </button>
-            <Link href={rooms.href} className={`${styles.legacyRoomsLink} xl:text-lg`}>
-              {rooms.name}
-            </Link>
-            <Link href={amenities.href} onNavigate={onNavigate} className="transition-opacity hover:opacity-70 xl:text-lg">
-              {amenities.name}
-            </Link>
+            {headerNavigation.map(({ name, href, panelId }) => (
+              <Fragment key={panelId}>
+                <button
+                  type="button"
+                  popoverTarget={panelId}
+                  data-section-preview={href.startsWith("/#")}
+                  className={`${styles.previewTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
+                >
+                  {name}
+                </button>
+                <Link href={href} className={`${styles.legacyPreviewLink} xl:text-lg`}>
+                  {name}
+                </Link>
+              </Fragment>
+            ))}
           </nav>
         )}
 
@@ -156,10 +181,14 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const roomsPanel = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
   const solid = pathname !== "/" || scrolled;
 
-  const closeRooms = () => roomsPanel.current?.hidePopover?.();
+  const closePreviews = useCallback(() => {
+    header.current?.querySelectorAll<HTMLElement>("nav[popover]").forEach((panel) => {
+      panel.hidePopover?.();
+    });
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
@@ -172,19 +201,21 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const handleBackOrForward = () => roomsPanel.current?.hidePopover?.();
-    window.addEventListener("popstate", handleBackOrForward);
-    return () => window.removeEventListener("popstate", handleBackOrForward);
-  }, []);
+    window.addEventListener("popstate", closePreviews);
+    return () => window.removeEventListener("popstate", closePreviews);
+  }, [closePreviews]);
 
   return (
     <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
       <header
+        ref={header}
         data-solid={solid}
         className={`${styles.header} fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300`}
       >
-        <HeaderBar onNavigate={closeRooms} />
-        <HeaderRooms ref={roomsPanel} onNavigate={closeRooms} />
+        <HeaderBar onNavigate={closePreviews} />
+        {headerNavigation.map(({ panelId, label, cards, overview }) => (
+          <HeaderPreviewPanel key={panelId} id={panelId} label={label} cards={cards} overview={overview} onNavigate={closePreviews} />
+        ))}
       </header>
 
       <DialogPortal>
