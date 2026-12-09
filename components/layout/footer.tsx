@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Facebook, Instagram, Twitter } from "lucide-react"
+import { hotelPhone } from "@/lib/contact"
 
 export function Footer() {
   const navigation = {
@@ -29,8 +30,8 @@ export function Footer() {
               A promise of well-being. Experience luxury, tranquility, and exceptional hospitality
               in our exclusive retreat.
             </p>
-            <a href="tel:+302831055745" className="mt-4 inline-block text-sm text-gray-700 hover:underline">
-              +30 28310 55745
+            <a href={hotelPhone.href} className="mt-4 inline-block text-sm text-gray-700 hover:underline">
+              {hotelPhone.label}
             </a>
             <div className="flex space-x-4 mt-6">
               <a href="#" className="text-gray-400 hover:text-gray-600 transition-colors">

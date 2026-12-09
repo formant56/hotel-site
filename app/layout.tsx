@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { ContactShortcuts } from "@/components/layout/contact-shortcuts";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
         <Header />
+        <ContactShortcuts />
         <main className="min-h-screen pt-20">{children}</main>
         <Footer />
       </body>

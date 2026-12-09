@@ -1,0 +1,72 @@
+.bar {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  overflow: clip;
+  color: #2c2420;
+  box-shadow: 0 2px 6px rgb(44 36 32 / 10%), 0 6px 20px rgb(44 36 32 / 8%);
+}
+
+.action {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: var(--contact-action-background, white);
+  transition: none;
+}
+
+@media (hover: hover) {
+  .action:hover {
+    background-color: color-mix(in srgb, var(--contact-action-background, white), currentColor 8%);
+  }
+}
+
+.action:active {
+  background-color: color-mix(in srgb, var(--contact-action-background, white), currentColor 14%);
+}
+
+.action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+@media (width < 64rem) {
+  .bar {
+    inset: auto 0 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: var(--contact-bar-height);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    border-top: 1px solid #ded3c6;
+    background-color: white;
+  }
+
+  .action + .action {
+    border-inline-start: 1px solid #ded3c6;
+  }
+}
+
+@media (width >= 64rem) {
+  .bar {
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    grid-auto-rows: 3.25rem;
+    width: 3.25rem;
+    translate: 0 -50%;
+    border-start-start-radius: 0.625rem;
+    border-end-start-radius: 0.625rem;
+  }
+
+  .faq {
+    --contact-action-background: #f5f0eb;
+  }
+
+  .phone {
+    --contact-action-background: #ded3c6;
+  }
+
+  .email {
+    --contact-action-background: #c4a87c;
+  }
+}
