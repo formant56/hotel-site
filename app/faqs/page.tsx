@@ -27,7 +27,7 @@ const faqs = [
 export default function FaqsPage() {
   return (
     <div className="bg-white text-[#2c2420]">
-      <section className="bg-[#8a7968] px-6 py-16 text-center text-[#f5f0eb] sm:py-24">
+      <section className="bg-[#f5f0eb] px-6 py-16 text-center sm:py-24">
         <h1 className="mx-auto max-w-5xl text-4xl leading-tight font-extralight tracking-tight text-balance sm:text-6xl lg:text-7xl">
           Frequently asked questions
         </h1>
