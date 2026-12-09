@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type Ref } from "react";
-import { ArrowUpRight, ChevronDown, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -112,10 +112,9 @@ function HeaderBar({
                   <button
                     type="button"
                     popoverTarget={roomsPopoverId}
-                    className={`${styles.roomsTrigger} inline-flex items-center gap-1.5 transition-opacity hover:opacity-70 xl:text-lg`}
+                    className={`${styles.roomsTrigger} transition-opacity hover:opacity-70 xl:text-lg`}
                   >
                     {name}
-                    <ChevronDown aria-hidden="true" size={14} strokeWidth={1.5} />
                   </button>
                   <Link href={href} className={`${styles.legacyRoomsLink} xl:text-lg`}>{name}</Link>
                 </Fragment>
@@ -160,11 +159,10 @@ function HeaderBar({
 
 export function Header() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuState, setMenuState] = useState<"closed" | "open" | "opening-rooms">("closed");
   const [scrolled, setScrolled] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const roomsPanel = useRef<HTMLElement>(null);
-  const showRoomsAfterMenu = useRef(false);
   const solid = pathname !== "/" || scrolled;
 
   const closeRooms = () => roomsPanel.current?.hidePopover?.();
@@ -186,7 +184,7 @@ export function Header() {
   }, []);
 
   return (
-    <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
+    <Dialog open={menuState === "open"} onOpenChange={(open) => setMenuState(open ? "open" : "closed")}>
       <header
         data-solid={solid}
         className={`${styles.header} fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300`}
@@ -199,19 +197,20 @@ export function Header() {
         {/* Radix's overlay locks page scrolling. The opaque menu panel lets the page scroll behind it. */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          data-opening-rooms={menuState === "opening-rooms"}
           onCloseAutoFocus={(event) => {
-            if (!showRoomsAfterMenu.current) return;
-            showRoomsAfterMenu.current = false;
+            if (menuState !== "opening-rooms") return;
             event.preventDefault();
             menuTrigger.current?.focus();
             roomsPanel.current?.showPopover();
             roomsPanel.current?.querySelector("a")?.focus();
+            setMenuState("closed");
           }}
           className={`${styles.panel} fixed inset-0 z-[60] flex flex-col overflow-clip bg-[#f5f0eb] text-[#2c2420] outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out motion-safe:duration-250`}
         >
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
           <div className="shrink-0 border-b border-[#ded3c6]">
-            <HeaderBar inMenu onHome={() => setMenuOpen(false)} />
+            <HeaderBar inMenu onHome={() => setMenuState("closed")} />
           </div>
           <div className="min-h-0 flex-1">
             <div className={`${styles.menuLayout} mx-auto grid h-full max-w-7xl grid-rows-[minmax(0,1fr)] items-start px-6 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-12 md:px-10 lg:gap-20 lg:py-14`}>
@@ -235,23 +234,21 @@ export function Header() {
                           <button
                             type="button"
                             aria-controls={roomsPopoverId}
-                            onClick={() => {
-                              showRoomsAfterMenu.current = true;
-                              setMenuOpen(false);
-                            }}
+                            onClick={() => setMenuState("opening-rooms")}
                             className={`${className} ${styles.roomsTrigger}`}
                           >
                             {name}
-                            <ChevronDown aria-hidden="true" className={iconClassName} strokeWidth={1.5} />
                           </button>
                         )}
                         <Link
                           href={href}
-                          onNavigate={() => setMenuOpen(false)}
+                          onNavigate={() => setMenuState("closed")}
                           className={href === "/rooms" ? `${className} ${styles.legacyRoomsLink}` : className}
                         >
                           {name}
-                          <ArrowUpRight aria-hidden="true" className={`${iconClassName} motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5`} />
+                          {href !== "/rooms" && (
+                            <ArrowUpRight aria-hidden="true" className={`${iconClassName} motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5`} />
+                          )}
                         </Link>
                       </li>
                     );
