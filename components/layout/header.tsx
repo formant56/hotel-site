@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { bookingUrl } from "@/lib/booking";
@@ -9,6 +10,7 @@ import { Menu, X } from "lucide-react";
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const solid = usePathname() === "/faqs" || scrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,7 +31,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-sm border-b border-gray-100" : "bg-transparent border-b border-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-sm border-b border-gray-100" : "bg-transparent border-b border-transparent"}`}
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
@@ -37,7 +39,7 @@ export function Header() {
           <div className="flex-shrink-0">
             <Link
               href="/"
-              className={`text-2xl font-nomral tracking-wide transition-colors ${scrolled ? "text-gray-900" : "text-white"}`}
+              className={`text-2xl font-nomral tracking-wide transition-colors ${solid ? "text-gray-900" : "text-white"}`}
             >
               Hotel
             </Link>
@@ -49,7 +51,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-xl font-normal transition-colors ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
+                className={`text-xl font-normal transition-colors ${solid ? "text-gray-700 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 {item.name}
               </Link>
@@ -63,7 +65,7 @@ export function Header() {
               size="lg"
               className={`text-xl rounded-none
                ${
-                 scrolled
+                 solid
                    ? "bg-gray-900 hover:bg-gray-800"
                    : "bg-white text-gray-900 hover:bg-gray-100 transition-all"
                }
@@ -77,7 +79,7 @@ export function Header() {
           <div className="flex md:hidden">
             <button
               type="button"
-              className={scrolled ? "text-gray-700" : "text-white"}
+              className={solid ? "text-gray-700" : "text-white"}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? (
