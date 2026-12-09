@@ -13,7 +13,7 @@ export function HeroBookingBar() {
     >
       <Button
         asChild
-        className="hidden h-full rounded-none bg-white px-4 text-sm tracking-[0.22em] text-[#2c2420] hover:bg-white/90 focus-visible:ring-inset focus-visible:ring-[#2c2420] md:inline-flex"
+        className="hidden h-full rounded-none bg-white px-6 text-base tracking-[0.22em] text-[#2c2420] hover:bg-white/90 focus-visible:ring-inset focus-visible:ring-[#2c2420] md:inline-flex"
       >
         <a href={bookingUrl}>BOOK WITH US</a>
       </Button>
@@ -23,7 +23,7 @@ export function HeroBookingBar() {
           {bookingBenefits}
         </p>
         <div
-          className={`${styles.track} flex w-max text-xs tracking-[0.22em] sm:text-base`}
+          className={`${styles.track} flex w-max text-xs text-white/90 antialiased tracking-[0.15em] sm:text-lg font-medium `}
           aria-hidden="true"
         >
           {[0, 1].map((group) => (

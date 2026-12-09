@@ -7,16 +7,16 @@
 .menuIcon > span {
   position: absolute;
   inset: calc(50% - 0.5px) 0 auto;
-  height: 1px;
+  height: 2px;
   background: currentColor;
 }
 
 .menuIcon > span:first-child {
-  transform: translateY(-7px);
+  transform: translateY(-10px);
 }
 
 .menuIcon > span:last-child {
-  transform: translateY(7px);
+  transform: translateY(10px);
 }
 
 .toggle[data-state="open"] .menuIcon > span:first-child,

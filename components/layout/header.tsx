@@ -40,13 +40,13 @@ function LanguagePicker() {
         <button
           type="button"
           aria-label="Languages (English)"
-          className="grid size-11 shrink-0 place-items-center text-sm font-medium hover:opacity-70 sm:text-base"
+          className="grid size-11 shrink-0 place-items-center text-base font-medium hover:opacity-70 sm:text-2xl"
         >
           EN
         </button>
       </DialogTrigger>
       <DialogPortal>
-        <div aria-hidden="true" className="pointer-events-auto fixed inset-0 z-[70] bg-[#2c2420]/35" />
+        <div aria-hidden="true" className="pointer-events-auto fixed inset-0 z-[70] bg-[#25282b]/70" />
         <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-[71] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-[#ded3c6] bg-[#f5f0eb] p-6 text-center text-[#2c2420] shadow-xl outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out sm:p-9">
           <DialogTitle className="text-2xl font-light sm:text-3xl">
             Select a language
@@ -87,22 +87,22 @@ function HeaderBar({
   const MenuToggle = inMenu ? DialogClose : DialogTrigger;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="flex h-20 items-center justify-between gap-2">
-        <Link href="/" aria-label="May Beach Hotel" className="grid shrink-0" onNavigate={onHome}>
+    <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8 xl:px-16 ">
+      <div className="flex h-24 items-center justify-between gap-2">
+        <Link href="/" aria-label="May Beach Hotel" className="grid shrink-0 translate-y-1" onNavigate={onHome}>
           <Image
             src={hotelLogo}
             alt=""
             loading="eager"
             unoptimized
-            className={`col-start-1 row-start-1 h-14 w-auto max-w-[35vw] justify-self-start object-contain object-left drop-shadow-md motion-safe:transition-opacity sm:h-16 ${solid ? "opacity-0" : "opacity-100"}`}
+            className={`col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left drop-shadow-md motion-safe:transition-opacity sm:h-19 ${solid ? "opacity-0" : "opacity-100"}`}
           />
           <Image
             src={goldHotelLogo}
             alt=""
             loading="eager"
             unoptimized
-            className={`col-start-1 row-start-1 h-14 w-auto max-w-[35vw] justify-self-start object-contain object-left motion-safe:transition-opacity sm:h-16 ${solid ? "opacity-100" : "opacity-0"}`}
+            className={`col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left motion-safe:transition-opacity sm:h-19 ${solid ? "opacity-100" : "opacity-0"}`}
           />
         </Link>
 
@@ -120,7 +120,7 @@ function HeaderBar({
           {!inMenu && <LanguagePicker />}
           <Button
             asChild
-            className={`h-9 rounded-none px-3 text-xs tracking-[0.18em] sm:h-10 sm:px-5 sm:text-sm ${solid ? goldBookingColors : "bg-white text-[#2c2420] hover:bg-gray-100"}`}
+            className={`h-9 rounded-none px-3 text-xs tracking-[0.18em] sm:h-10 sm:px-5 sm:text-base ${solid ? goldBookingColors : "bg-white text-[#2c2420] hover:bg-gray-100"}`}
           >
             <a href={bookingUrl}>BOOK</a>
           </Button>
@@ -130,7 +130,7 @@ function HeaderBar({
               aria-label={inMenu ? "Close menu" : "Open menu"}
               className={`${styles.toggle} grid size-11 shrink-0 place-items-center hover:opacity-70 sm:size-12`}
             >
-              <span className={`${styles.menuIcon} w-7 sm:w-9`} aria-hidden="true">
+              <span className={`${styles.menuIcon} w-7 sm:w-12`} aria-hidden="true">
                 <span />
                 <span />
                 <span />
