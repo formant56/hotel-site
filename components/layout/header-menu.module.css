@@ -1,3 +1,217 @@
+.header {
+  border-color: transparent;
+  background-color: transparent;
+  color: white;
+}
+
+.header[data-solid="true"] {
+  border-color: #f3f4f6;
+  background-color: rgb(255 255 255 / 0.95);
+  color: #2c2420;
+  backdrop-filter: blur(8px);
+}
+
+.header:has(.roomsPanel:popover-open) {
+  border-color: #ded3c6;
+  background-color: #f5f0eb;
+  color: #2c2420;
+}
+
+.header[data-solid="true"],
+.header:has(.roomsPanel:popover-open),
+.panel {
+  --light-logo-opacity: 0;
+  --gold-logo-opacity: 1;
+  --booking-background: #ba9655;
+  --booking-hover: #c09c5f;
+  --booking-color: white;
+  --booking-shadow: 0 1px 2px #634614, 0 0 1px #634614;
+}
+
+.lightLogo {
+  opacity: var(--light-logo-opacity, 1);
+}
+
+.goldLogo {
+  opacity: var(--gold-logo-opacity, 0);
+}
+
+.booking {
+  background-color: var(--booking-background, white);
+  color: var(--booking-color, #2c2420);
+  text-shadow: var(--booking-shadow, none);
+}
+
+@media (hover: hover) {
+  .booking:hover {
+    background-color: var(--booking-hover, #f3f4f6);
+  }
+}
+
+.roomsFallback,
+.legacyRoomsLink {
+  display: none;
+}
+
+@supports not selector(:popover-open) {
+  .roomsTrigger {
+    display: none;
+  }
+
+  .legacyRoomsLink {
+    display: flex;
+  }
+}
+
+@media (scripting: none) {
+  .requiresScript {
+    display: none;
+  }
+
+  @media (width < 64rem) {
+    .roomsFallback {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}
+
+.header:has(.roomsPanel:popover-open) .roomsTrigger svg {
+  transform: rotate(180deg);
+}
+
+.roomsPanel {
+  display: none;
+  position: fixed;
+  inset: calc(6rem + 1px) 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: min(50dvh, calc(100dvh - 6rem - 1px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: #f5f0eb;
+  color: #2c2420;
+  box-shadow: 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
+}
+
+.roomsPanel:popover-open {
+  display: block;
+}
+
+.roomCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #eee5db;
+}
+
+.roomCard:focus-visible {
+  outline: 2px solid #80603b;
+  outline-offset: -2px;
+}
+
+.roomPhoto {
+  position: relative;
+  display: block;
+  flex: none;
+  width: clamp(6.5rem, 33vw, 10rem);
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  background-color: #ded3c6;
+}
+
+.roomImage {
+  object-fit: cover;
+}
+
+.roomPhoto::before,
+.roomPhoto::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+.roomPhoto::before {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.roomPhoto::after {
+  background: black;
+  opacity: 0;
+}
+
+.roomLabel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-inline-end: 1rem;
+}
+
+.roomLabel svg {
+  flex: none;
+}
+
+.roomCard:focus-visible .roomPhoto::after {
+  opacity: 0.18;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roomCard:hover .roomPhoto::before {
+    outline: 2px solid #c4a87c;
+    outline-offset: -2px;
+  }
+
+  .roomCard:hover .roomPhoto::after {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roomImage,
+  .roomsTrigger svg {
+    transition: transform 230ms ease;
+  }
+
+  .roomPhoto::after {
+    transition: opacity 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .roomCard:hover .roomImage {
+      transform: scale(1.05);
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  .roomCard {
+    display: block;
+  }
+
+  .roomPhoto {
+    width: 100%;
+    height: clamp(7.5rem, calc(50dvh - 6rem), 20rem);
+    aspect-ratio: auto;
+  }
+
+  .roomLabel {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 2.5rem 1.25rem 1rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+    color: white;
+    font-size: 1.25rem;
+  }
+}
+
 .menuIcon {
   position: relative;
   display: block;

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { Fragment, useEffect, useRef, useState, type Ref } from "react";
+import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,10 +19,8 @@ import { bookingUrl } from "@/lib/booking";
 import goldHotelLogo from "@/public/images/logo/may-beach-hotel-gold.webp";
 import hotelLogo from "@/public/images/logo/may-beach-hotel.webp";
 import poolPhoto from "@/public/images/property/pool.webp";
+import { HeaderRooms, roomsPopoverId } from "./header-rooms";
 import styles from "./header-menu.module.css";
-
-const goldBookingColors =
-  "bg-[#ba9655] text-white text-shadow-[0_1px_2px_#634614,0_0_1px_#634614] hover:bg-[#c09c5f]";
 
 const navigation = [
   { name: "About", href: "/#about" },
@@ -76,13 +74,13 @@ function LanguagePicker() {
 }
 
 function HeaderBar({
-  solid,
   inMenu = false,
   onHome,
+  menuTrigger,
 }: {
-  solid: boolean;
   inMenu?: boolean;
   onHome?: () => void;
+  menuTrigger?: Ref<HTMLButtonElement>;
 }) {
   const MenuToggle = inMenu ? DialogClose : DialogTrigger;
 
@@ -95,40 +93,57 @@ function HeaderBar({
             alt=""
             loading="eager"
             unoptimized
-            className={`col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left drop-shadow-md motion-safe:transition-opacity sm:h-19 ${solid ? "opacity-0" : "opacity-100"}`}
+            className={`${styles.lightLogo} col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left drop-shadow-md motion-safe:transition-opacity sm:h-19`}
           />
           <Image
             src={goldHotelLogo}
             alt=""
             loading="eager"
             unoptimized
-            className={`col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left motion-safe:transition-opacity sm:h-19 ${solid ? "opacity-100" : "opacity-0"}`}
+            className={`${styles.goldLogo} col-start-1 row-start-1 h-16 w-auto max-w-[35vw] justify-self-start object-contain object-left motion-safe:transition-opacity sm:h-19`}
           />
         </Link>
 
         {!inMenu && (
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {navigation.map(({ name, href }) => (
-              <Link key={href} href={href} className="transition-opacity hover:opacity-70 xl:text-lg">
-                {name}
-              </Link>
-            ))}
+            {navigation.map(({ name, href }) =>
+              href === "/rooms" ? (
+                <Fragment key={href}>
+                  <button
+                    type="button"
+                    popoverTarget={roomsPopoverId}
+                    className={`${styles.roomsTrigger} inline-flex items-center gap-1.5 transition-opacity hover:opacity-70 xl:text-lg`}
+                  >
+                    {name}
+                    <ChevronDown aria-hidden="true" size={14} strokeWidth={1.5} />
+                  </button>
+                  <Link href={href} className={`${styles.legacyRoomsLink} xl:text-lg`}>{name}</Link>
+                </Fragment>
+              ) : (
+                <Link key={href} href={href} className="transition-opacity hover:opacity-70 xl:text-lg">
+                  {name}
+                </Link>
+              ),
+            )}
           </nav>
         )}
 
+        {!inMenu && <Link href="/rooms" className={styles.roomsFallback}>Rooms</Link>}
+
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
-          {!inMenu && <LanguagePicker />}
+          {!inMenu && <div className={styles.requiresScript}><LanguagePicker /></div>}
           <Button
             asChild
-            className={`h-9 rounded-none px-3 text-xs tracking-[0.18em] sm:h-10 sm:px-5 sm:text-base ${solid ? goldBookingColors : "bg-white text-[#2c2420] hover:bg-gray-100"}`}
+            className={`${styles.booking} h-9 rounded-none px-3 text-xs tracking-[0.18em] sm:h-10 sm:px-5 sm:text-base`}
           >
             <a href={bookingUrl}>BOOK</a>
           </Button>
           <MenuToggle asChild>
             <button
+              ref={menuTrigger}
               type="button"
               aria-label={inMenu ? "Close menu" : "Open menu"}
-              className={`${styles.toggle} grid size-11 shrink-0 place-items-center hover:opacity-70 sm:size-12`}
+              className={`${styles.toggle} ${styles.requiresScript} grid size-11 shrink-0 place-items-center hover:opacity-70 sm:size-12`}
             >
               <span className={`${styles.menuIcon} w-7 sm:w-12`} aria-hidden="true">
                 <span />
@@ -147,7 +162,12 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const roomsPanel = useRef<HTMLElement>(null);
+  const showRoomsAfterMenu = useRef(false);
   const solid = pathname !== "/" || scrolled;
+
+  const closeRooms = () => roomsPanel.current?.hidePopover?.();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
@@ -159,23 +179,39 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    const handleBackOrForward = () => roomsPanel.current?.hidePopover?.();
+    window.addEventListener("popstate", handleBackOrForward);
+    return () => window.removeEventListener("popstate", handleBackOrForward);
+  }, []);
+
   return (
     <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300 ${solid ? "border-gray-100 bg-white/95 text-[#2c2420] backdrop-blur-sm" : "border-transparent bg-transparent text-white"}`}
+        data-solid={solid}
+        className={`${styles.header} fixed inset-x-0 top-0 z-50 border-b motion-safe:transition-colors motion-safe:duration-300`}
       >
-        <HeaderBar solid={solid} />
+        <HeaderBar menuTrigger={menuTrigger} onHome={closeRooms} />
+        <HeaderRooms ref={roomsPanel} onNavigate={closeRooms} />
       </header>
 
       <DialogPortal>
         {/* Radix's overlay locks page scrolling. The opaque menu panel lets the page scroll behind it. */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            if (!showRoomsAfterMenu.current) return;
+            showRoomsAfterMenu.current = false;
+            event.preventDefault();
+            menuTrigger.current?.focus();
+            roomsPanel.current?.showPopover();
+            roomsPanel.current?.querySelector("a")?.focus();
+          }}
           className={`${styles.panel} fixed inset-0 z-[60] flex flex-col overflow-clip bg-[#f5f0eb] text-[#2c2420] outline-none motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:fade-in motion-safe:fade-out motion-safe:duration-250`}
         >
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
           <div className="shrink-0 border-b border-[#ded3c6]">
-            <HeaderBar solid inMenu onHome={() => setMenuOpen(false)} />
+            <HeaderBar inMenu onHome={() => setMenuOpen(false)} />
           </div>
           <div className="min-h-0 flex-1">
             <div className={`${styles.menuLayout} mx-auto grid h-full max-w-7xl grid-rows-[minmax(0,1fr)] items-start px-6 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center md:gap-12 md:px-10 lg:gap-20 lg:py-14`}>
@@ -190,18 +226,36 @@ export function Header() {
               </div>
               <nav aria-label="Explore May Beach Hotel">
                 <ul className={`${styles.menuLinks} divide-y divide-[#ded3c6] border-y border-[#ded3c6]`}>
-                  {navigation.map(({ name, href }) => (
-                    <li key={href}>
-                      <Link
-                        href={href}
-                        onNavigate={() => setMenuOpen(false)}
-                        className={`${styles.menuLink} group flex items-center justify-between gap-6 px-1 py-3.5 text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4`}
-                      >
-                        {name}
-                        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#80603b] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-                      </Link>
-                    </li>
-                  ))}
+                  {navigation.map(({ name, href }) => {
+                    const className = `${styles.menuLink} group flex w-full items-center justify-between gap-6 px-1 py-3.5 text-start text-2xl font-light transition-colors hover:text-[#80603b] md:text-3xl lg:py-4`;
+                    const iconClassName = "size-4 shrink-0 text-[#80603b]";
+                    return (
+                      <li key={href}>
+                        {href === "/rooms" && (
+                          <button
+                            type="button"
+                            aria-controls={roomsPopoverId}
+                            onClick={() => {
+                              showRoomsAfterMenu.current = true;
+                              setMenuOpen(false);
+                            }}
+                            className={`${className} ${styles.roomsTrigger}`}
+                          >
+                            {name}
+                            <ChevronDown aria-hidden="true" className={iconClassName} strokeWidth={1.5} />
+                          </button>
+                        )}
+                        <Link
+                          href={href}
+                          onNavigate={() => setMenuOpen(false)}
+                          className={href === "/rooms" ? `${className} ${styles.legacyRoomsLink}` : className}
+                        >
+                          {name}
+                          <ArrowUpRight aria-hidden="true" className={`${iconClassName} motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5`} />
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </nav>
             </div>

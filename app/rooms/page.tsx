@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { roomPreviews } from "@/lib/rooms";
 import roomHero from "@/public/images/rooms/hero-room.webp";
-import doublePhoto from "@/public/images/rooms/standard-double.webp";
-import triplePhoto from "@/public/images/rooms/standard-triple.webp";
-import familyPhoto from "@/public/images/rooms/family.webp";
 import { RoomFeature } from "./room-feature";
 import { RoomIntroduction } from "./room-introduction";
 
@@ -15,34 +13,28 @@ export const metadata: Metadata = {
 
 const rooms = [
   {
-    name: "Double Room",
-    roomHref: "/rooms/double-room",
+    ...roomPreviews.double,
     bookingCode: "DBL",
     detail: "2 guests · 21 m²",
     description:
       "Linger over morning coffee on a private balcony overlooking the gardens. Inside, there’s a double bed or two singles.",
-    photo: doublePhoto,
     photoAlt: "Double bed with a blue bedspread beside sliding balcony doors",
   },
   {
-    name: "Triple Room",
-    roomHref: "/rooms/triple-room",
+    ...roomPreviews.triple,
     bookingCode: "TRIPLE",
     detail: "3 guests · 23 m²",
     description:
       "For a group of three, choose three single beds or a double and a single. Step out onto a private balcony overlooking the gardens.",
-    photo: triplePhoto,
     photoAlt: "Beds with turquoise bedding and open doors to the balcony",
     photoOnRight: true,
   },
   {
-    name: "Family Room",
-    roomHref: "/rooms/family-room",
+    ...roomPreviews.family,
     bookingCode: "FAMILY",
     detail: "4 guests · 28 m²",
     description:
       "Two separate bedrooms give the family space to wind down after a day at the beach. The private balcony overlooks the gardens or the pool, depending on the room.",
-    photo: familyPhoto,
     photoAlt: "Double bed beneath a tropical mural in one of the family room bedrooms",
   },
 ];
