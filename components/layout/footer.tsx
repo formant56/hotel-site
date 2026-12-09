@@ -11,7 +11,8 @@ export function Footer() {
     about: [
       { name: "About Us", href: "/about" },
       { name: "Location", href: "/location" },
-      { name: "Contact", href: "/#contact" },
+      { name: "FAQs", href: "/faqs" },
+      { name: "Contact", href: "/contact" },
     ],
   }
 
