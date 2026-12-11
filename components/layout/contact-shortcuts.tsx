@@ -10,17 +10,20 @@ export function ContactShortcuts() {
   return (
     <nav aria-label="Hotel help and contact" className={styles.bar}>
       <Button asChild size="icon-lg" variant="ghost" className={`${styles.action} ${styles.faq}`}>
-        <Link href="/faqs" aria-label="FAQs" title="FAQs">
+        <Link href="/faqs" aria-label="FAQs">
+          <span className={styles.label}>FAQs</span>
           <CircleHelp {...iconProps} />
         </Link>
       </Button>
       <Button asChild size="icon-lg" variant="ghost" className={`${styles.action} ${styles.phone}`}>
-        <a href={hotelPhone.href} aria-label="Call May Beach Hotel" title="Call May Beach Hotel">
+        <a href={hotelPhone.href} aria-label={`Call May Beach Hotel at ${hotelPhone.shortcutLabel}`}>
+          <span className={styles.label}>{hotelPhone.shortcutLabel}</span>
           <Phone {...iconProps} />
         </a>
       </Button>
       <Button asChild size="icon-lg" variant="ghost" className={`${styles.action} ${styles.email}`}>
-        <a href={`mailto:${hotelEmail}`} aria-label="Email May Beach Hotel" title="Email May Beach Hotel">
+        <a href={`mailto:${hotelEmail}`} aria-label={`Email May Beach Hotel at ${hotelEmail}`}>
+          <span className={styles.label}>{hotelEmail}</span>
           <Mail {...iconProps} />
         </a>
       </Button>
